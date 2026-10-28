@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111c32">
+<title>GOFO · Freight Forwarder Map V2.0 · Team</title>
+<style>
+:root{--bg:#f4f6fa;--ink:#18243a;--muted:#6b788b;--line:#e3e9f0;--blue:#2c62e8;--navy:#111c32;--card:#fff;--r:13px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-size:14px;color:var(--ink);background:var(--bg)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8bb8ff;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.5}.app-header{display:flex;align-items:center;gap:22px;min-height:72px;background:var(--navy);color:#fff;padding:13px max(25px,calc((100vw - 1540px)/2));padding-left:26px;padding-right:26px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px;min-width:238px}.brand-mark{background:#2766ed;color:white;width:39px;height:39px;display:grid;place-items:center;border-radius:10px;font-weight:900;font-size:18px;letter-spacing:-2px}.brand strong{font-size:17px;letter-spacing:.2px}.brand small{display:block;color:#b8c6da;font-size:11px;margin-top:3px;letter-spacing:.7px}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tab{border:0;color:#b7c3d7;background:transparent;border-radius:8px;padding:11px 15px;font-weight:600;white-space:nowrap}.tab.active{background:#253650;color:white}.head-end{margin-left:auto;display:flex;gap:11px;align-items:center}.demo-pill{font-size:11px;border:1px solid #415170;color:#dbe6f8;border-radius:16px;padding:6px 10px;white-space:nowrap}.head-btn{background:#fff;color:#16233d;border:none;padding:9px 13px;border-radius:9px;font-weight:700}main{max-width:1600px;margin:auto;padding:22px 25px 34px}.page-caption{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:17px;flex-wrap:wrap}.page-caption h1{font-size:23px;letter-spacing:-.4px;margin:0 0 4px}.page-caption p{margin:0;color:var(--muted);font-size:13px}.header-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{background:white;border:1px solid #dbe3ed;color:#263650;border-radius:9px;padding:10px 14px;font-weight:650;min-height:38px}.btn:hover{border-color:#a9bbd1;background:#f9fbff}.btn-primary{background:#2d63eb;color:#fff;border-color:#2d63eb}.btn-primary:hover{background:#2055d5;color:white}.btn-danger{color:#ad3434;border-color:#f1caca}.btn-small{padding:6px 9px;min-height:30px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:18px}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:15px 18px;min-width:0}.stat-label{font-size:12px;color:#738197;margin-bottom:7px}.stat-value{font-size:26px;font-weight:780;line-height:1}.stat small{font-size:11px;color:#8a95a5;font-weight:500;margin-left:7px}.view[hidden]{display:none!important}.map-layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px}.sidebar{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0;height:655px}.side-top{padding:16px;border-bottom:1px solid var(--line)}.side-top h2{font-size:15px;margin:0 0 13px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field>label{font-size:12px;color:#627187;font-weight:650}.field input,.field select,.field textarea,.control{border:1px solid #dce4ef;color:#1e2c40;background:white;border-radius:9px;padding:9px 11px;min-width:0;width:100%;outline:none}.field textarea{resize:vertical;min-height:65px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#6192ff;box-shadow:0 0 0 3px #dce8ff}.search-input{padding-left:13px}.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.side-result{padding:12px 16px 9px;display:flex;justify-content:space-between;align-items:center;color:#627187;font-size:12px}.results{overflow:auto;flex:1;padding:0 8px 8px}.stop-row{display:flex;gap:10px;width:100%;align-items:flex-start;text-align:left;border:1px solid transparent;border-radius:11px;background:transparent;padding:11px 9px;margin:3px 0;color:inherit}.stop-row:hover{background:#f3f7fe}.stop-row.chosen{background:#eff5ff;border-color:#c5d9fd}.route-dot{width:9px;height:9px;border-radius:100%;flex:none;margin-top:6px}.stop-copy{min-width:0;flex:1}.stop-row-title{font-weight:750;font-size:12.5px;display:flex;gap:6px;align-items:center}.stop-row-name{font-size:12.5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:4px 0 3px}.stop-row-address{font-size:11px;color:#8893a4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nloc{font-size:10px;border-radius:5px;padding:2px 4px;color:#506789;background:#e9eef7;white-space:nowrap}.count-tag{font-size:11px;color:#7a879a;white-space:nowrap}.map-column{min-width:0}.map-shell{border:1px solid #d9e4ec;border-radius:15px;position:relative;overflow:hidden;height:655px;background:#e8eef4}.map-surface{position:absolute;inset:0}.map-toolbar{position:absolute;left:15px;top:14px;z-index:710;display:flex;gap:7px;flex-wrap:wrap;max-width:75%}.map-toolbar button{font-size:12px;border:1px solid #d9e2ea;background:white;border-radius:8px;padding:9px 11px;color:#2d3c54;box-shadow:0 2px 9px #0c223511}.map-toolbar .on{color:#1d4ed8;background:#eff5ff;border-color:#a9c5fc}.map-legend{position:absolute;bottom:14px;left:15px;right:15px;z-index:650;display:flex;align-items:center;gap:8px;pointer-events:none}.legend-inner{background:#fffefefa;border:1px solid #e7edf6;border-radius:10px;padding:9px 11px;display:flex;gap:9px;align-items:center;flex-wrap:wrap;max-width:min(700px,100%);box-shadow:0 2px 10px #1e293b14}.legend{display:flex;gap:5px;align-items:center;font-size:10px;color:#65758a}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%}.detail{position:absolute;top:14px;right:14px;width:min(335px,calc(100% - 28px));max-height:calc(100% - 77px);overflow-y:auto;z-index:800;background:#fff;border:1px solid #dee7f2;border-radius:14px;box-shadow:0 13px 38px #233a5b33;padding:17px}.detail[hidden]{display:none}.detail-close{float:right;background:#eff3f8;border:0;border-radius:7px;width:28px;height:28px;font-size:17px}.detail h2{font-size:17px;margin:6px 0 4px;line-height:1.35;padding-right:20px}.meta{font-size:11px;color:#7a899c}.badge{font-size:10px;padding:4px 7px;border-radius:7px;font-weight:750;display:inline-flex;align-items:center;gap:4px}.badge.pending{color:#946006;background:#fff3d0}.badge.active{color:#197548;background:#e3f7ed}.badge.disabled,.badge.archived{color:#b63c3c;background:#ffe8e7}.badge.cancelled{color:#815d16;background:#fff0c7}.marker-status.cancelled{background:#eab308;border:1px solid #fff}.badge.closed{color:#555b69;background:#edf0f3}.detail-tags{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}.tag{font-size:11px;padding:5px 8px;border-radius:7px;background:#f0f4f8;color:#56657a}.detail-locations{margin-top:12px;border-top:1px solid var(--line);padding-top:11px}.detail-loc{padding:10px 0;border-bottom:1px solid #eef1f5}.loc-title{font-size:12px;font-weight:750;display:flex;gap:7px;align-items:center;margin-bottom:5px}.loc-address{font-size:12px;margin-bottom:5px}.loc-sub{font-size:11px;color:#7c8798}.loc-photo{display:flex;gap:7px;margin-top:8px;overflow-x:auto}.loc-photo img{width:70px;height:50px;object-fit:cover;border-radius:7px}.link{color:#1d55c1;text-decoration:none;font-size:11px;font-weight:700}.detail-buttons{display:flex;gap:8px;margin-top:15px}.detail-buttons button{flex:1}.empty{padding:18px;color:#728098;font-size:12px}.muted{color:var(--muted)}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.panel-header{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}.panel-header h2{margin:0;font-size:16px}.panel-pad{padding:18px}.management-tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:15px 17px;border-bottom:1px solid var(--line)}.management-tools input,.management-tools select{width:auto;min-width:120px;max-width:220px}.scroll-table{max-width:100%;overflow:auto}.datatable{width:100%;border-collapse:collapse;min-width:750px;text-align:left}.datatable th{font-size:11px;letter-spacing:.3px;font-weight:750;color:#8190a2;text-transform:uppercase;padding:13px 15px;background:#fafbfc;border-bottom:1px solid var(--line);white-space:nowrap}.datatable td{font-size:12px;padding:12px 15px;border-bottom:1px solid #edf1f5;vertical-align:middle}.datatable tr:last-child td{border-bottom:0}.datatable tr:hover td{background:#fcfdff}.route-pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:750}.cell-name{font-size:12px;font-weight:750}.cell-muted{font-size:11px;color:#8290a2;margin-top:3px}.table-actions{display:flex;gap:5px;flex-wrap:wrap}.table-empty{padding:42px;text-align:center;color:#8a96a8}.note{background:#f3f7ff;border:1px solid #dce8ff;padding:12px 14px;border-radius:10px;font-size:12px;color:#4a648d;margin:12px 17px}.route-grid{display:grid;grid-template-columns:1fr 330px;gap:15px;align-items:start}.route-edits td input,.route-edits td select{font-size:12px;border:1px solid #dce3eb;border-radius:7px;padding:7px;width:100%;min-width:70px}.route-edits td input[type=color]{padding:2px;width:35px;height:30px;min-width:35px;border-radius:5px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-grid .wide{grid-column:1/-1}.help{font-size:11px;color:#8190a3;line-height:1.5}.hr{height:1px;background:var(--line);margin:14px 0}.dsps{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.dsp-chip{display:inline-flex;align-items:center;gap:8px;background:#f0f4f9;padding:6px 9px;border-radius:7px;font-size:12px;font-weight:650}.dsp-chip button{border:0;background:transparent;color:#8b9cb2;font-size:13px}.modal{border:0;border-radius:16px;padding:0;width:min(810px,calc(100% - 24px));max-height:90%;box-shadow:0 30px 70px #101e3b66;background:white;color:var(--ink)}.modal::backdrop{background:#0f1a2cb0}.modal-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:17px 21px}.modal-header h2{margin:0;font-size:18px}.modal-header button{border:0;background:#f0f4f8;border-radius:8px;width:31px;height:31px}.modal-body{padding:21px;overflow-y:auto;max-height:calc(90vh - 127px)}.modal-footer{border-top:1px solid var(--line);padding:13px 20px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.modal-footer>div{display:flex;gap:8px}.loc-form{border:1px solid #e2e9f1;border-radius:12px;padding:15px;margin:12px 0;background:#fcfdff}.loc-form-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px}.photo-list{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}.photo-item{width:86px;position:relative}.photo-item img{width:86px;height:67px;border-radius:6px;object-fit:cover}.photo-item button{position:absolute;right:-3px;top:-4px;background:#d13236;color:#fff;border:0;width:20px;height:20px;border-radius:50%}.photo-item small{display:block;text-align:center;color:#8290a2;font-size:9px}.audit-json{background:#f1f5f9;max-height:260px;overflow:auto;font-size:11px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px}.mini{font-size:11px}.status-text{font-weight:750}.uploadline{border:1px dashed #bfcde0;border-radius:9px;padding:9px 12px;background:#fff}.uploadline input{font-size:11px;max-width:100%}.metric-footer{font-size:11px;color:#8896a7;text-align:right;margin-top:12px}.offline-note{position:absolute;top:56px;left:16px;background:#ffffffdf;border:1px solid #dce5ef;border-radius:6px;padding:5px 8px;font-size:10px;color:#71839a;z-index:450}.leaflet-container{font-family:inherit}.marker-wrap{position:relative;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:white;font-size:10px;font-weight:850;border:2px solid #fff;box-shadow:0 2px 7px #263b5166}.marker-wrap .marker-status{position:absolute;width:10px;height:10px;border-radius:50%;right:-4px;bottom:-2px;border:2px solid white;background:#f6b83b}.marker-wrap .marker-status.active{background:#1ca46d}.marker-wrap .marker-status.disabled{background:#df4450}.marker-wrap .marker-status.closed{background:#7f8995}.marker-wrap.selected{width:32px;height:32px;box-shadow:0 0 0 3px #0f1a2c66,0 2px 10px #263b5166}.fall-map{background:#e9eff6}.fall-map svg{width:100%;height:100%;touch-action:pan-y}.fall-map svg circle{cursor:pointer}.fall-map svg circle:focus{outline:none;stroke:#0f172a;stroke-width:3px}.fall-float{position:absolute;right:13px;bottom:65px;z-index:450;background:#fff;border:1px solid #e1e7f0;border-radius:10px;display:flex;flex-direction:column;overflow:hidden}.fall-float button{border:0;background:#fff;padding:7px 12px;font-size:18px}.fall-float button+button{border-top:1px solid #e7edf4}.muted-indicator{display:inline-block;padding:3px 6px;color:#8b96a6;background:#eef2f7;border-radius:6px;font-size:10px}
+@media(max-width:1100px){.route-grid{grid-template-columns:1fr}.app-header{gap:8px}.head-end{margin-left:0}.brand{min-width:auto}.detail{width:290px}}@media(max-width:800px){main{padding:15px 12px 25px}.app-header{padding:11px 13px}.brand strong{font-size:14px}.brand small{font-size:9px}.tabs{width:100%;overflow:auto;flex-wrap:nowrap}.tab{padding:9px 10px;font-size:12px}.demo-pill{font-size:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat-value{font-size:23px}.map-layout{grid-template-columns:1fr;gap:10px}.sidebar{height:auto;max-height:300px}.results{max-height:140px;min-height:92px}.map-shell{height:500px}.detail{left:11px;right:11px;top:auto;bottom:55px;width:auto;max-height:65%;padding:12px}.detail-locations{max-height:160px;overflow:auto}.page-caption h1{font-size:19px}.map-toolbar{left:10px;top:10px;max-width:calc(100% - 20px)}.map-toolbar button{padding:6px 8px;font-size:11px}.map-legend{bottom:8px;left:7px;right:7px}.legend-inner{padding:5px;gap:6px}.legend{font-size:9px}.form-grid{grid-template-columns:1fr}.modal-body{padding:13px}.modal-header{padding:12px}.route-grid{gap:9px}}@media(max-width:390px){.stats{gap:6px}.stat{padding:10px}.filter-grid{grid-template-columns:1fr 1fr}.detail{max-height:67%}.head-end{margin-left:auto}.header-actions{width:100%}}
+.volume-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:12px}.volume-controls .field{flex:1;min-width:125px}.volume-totals{background:#f3f7ff;color:#405a83;border:1px solid #dfe9fa;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:12px}.vol-count{font-weight:750;color:#214caa}.vol-quick{margin:10px 0 5px;border:1px solid #e1e9f5;background:#f5f8fd;border-radius:9px;padding:11px 12px}.vol-quick strong{font-size:14px}.volume-tiny{color:#77869b;font-size:11px}.volume-input{width:105px!important;min-width:90px;border:1px solid #d8e2f0;border-radius:7px;padding:9px}.vol-note{min-width:130px;border:1px solid #d8e2f0;border-radius:7px;padding:9px;width:100%;font-size:12px}.volume-cell{font-weight:750}.volume-rows{font-size:11px;color:#72849a}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.volume-controls{align-items:stretch}.volume-controls .field{min-width:calc(50% - 8px)}.volume-controls .field:last-of-type{min-width:100%}}
+
+/* Site visit / GPS marking */
+.btn-gps,.gps-map-btn{background:#fff8e8!important;border:1px solid #f0d49e!important;color:#88510c!important;font-weight:750}
+.gps-map-btn{padding:7px 10px!important;border-radius:6px}
+.gps-dialog{width:min(550px,calc(100% - 22px));max-height:min(88vh,890px)}
+.gps-intro{line-height:1.65;margin:0 0 12px}.gps-coordinate-card{background:#f3f7fb;border:1px solid #dce8f4;border-radius:11px;padding:13px}
+.gps-coordinate-head{display:flex;justify-content:space-between;gap:9px;align-items:center;flex-wrap:wrap}
+.gps-coordinate-head #gpsStatus{font-size:11px;background:#e9eff9;border-radius:50px;padding:4px 10px;color:#436083}
+.gps-coordinate-value{font:700 18px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;margin:9px 0 4px;overflow-wrap:anywhere}
+.gps-capture{width:100%;margin-top:12px;min-height:42px}
+.gps-dialog .field label{font-weight:750}.gps-dialog .field input,.gps-dialog .field select{width:100%}
+.gps-extra{padding:12px;background:#fbfcff;border:1px dashed #cfdaeb;border-radius:8px;margin-top:11px}
+.gps-extra[hidden]{display:none}.gps-tip{margin-top:10px;line-height:1.6}
+.gps-last{margin-top:10px;padding:9px 10px;background:#fff8ea;border:1px solid #f1ddb9;border-radius:8px;font-size:11px;line-height:1.55}
+@media(max-width:700px){.gps-dialog{margin:12px auto}.gps-dialog .modal-body{padding:14px}.gps-coordinate-value{font-size:15px}.gps-map-btn{font-size:11px}}
+
+/* GOFO V1.4 mobile-first field operations, no desktop feature is removed. */
+.mobile-bottom-nav,.mobile-map-switch,.mobile-quick-overlay,.mobile-quick-panel,.mobile-camera-in-editor{display:none}
+.mobile-photo-next{background:#eef5ff;border:1px solid #d4e4ff;border-radius:10px;padding:12px;margin:14px 0;font-weight:700;color:#274b83;overflow-wrap:anywhere}
+.mobile-photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mobile-photo-actions .btn{min-height:48px}
+.mobile-photo-message{font-size:13px;line-height:1.5;overflow-wrap:anywhere;margin-top:10px}
+.mobile-camera-in-editor{margin-top:8px;align-items:center;gap:9px}
+.mobile-camera-in-editor input{max-width:1px;max-height:1px;opacity:0;position:absolute;pointer-events:none}
+.mobile-camera-in-editor label{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:800px){
+ html,body{max-width:100%;overflow-x:clip}
+ body{padding-bottom:calc(85px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+ body,button,input,select,textarea{font-size:16px}
+ .app-header{gap:8px;padding:10px 13px}
+ .brand{flex:1;min-width:145px}.brand-mark{width:34px;height:34px}.brand strong{font-size:15px}.brand small{font-size:8px}
+ .app-header .tabs{display:none}
+ .head-end{width:100%;display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0}
+ .head-end .demo-pill{display:none}
+ #cloudStatus{flex:1;font-size:11px;min-width:150px}
+ .head-btn{font-size:12px;padding:8px 10px;min-height:38px}
+ main{padding:12px 11px 28px}
+ .page-caption{margin-bottom:10px;gap:7px}.page-caption h1{font-size:18px}.page-caption p{font-size:11px;line-height:1.45}
+ .page-caption .header-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+ .page-caption .header-actions #gpsTop{display:none}
+ .page-caption .header-actions .btn{font-size:12px;padding:8px;min-height:42px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}
+ .stat{padding:9px;min-height:62px;border-radius:10px}
+ .stat-label{font-size:10px;margin-bottom:5px}.stat-value{font-size:19px}.stat small{font-size:9px;margin-left:4px}
+ .mobile-map-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e7edf7;border-radius:11px;padding:4px;margin-bottom:10px}
+ .mobile-map-switch button{border:0;border-radius:8px;background:transparent;color:#4b5d77;font-weight:700;min-height:44px}
+ .mobile-map-switch button.active{color:#1f4787;background:#fff;box-shadow:0 1px 4px #22334d18}
+ .map-layout{display:flex;flex-direction:column;gap:0}.map-column{order:0}.sidebar{order:1}
+ #mapView:not(.mobile-list-mode) .sidebar{display:none}
+ #mapView.mobile-list-mode .map-column{display:none}
+ #mapView.mobile-list-mode .sidebar{display:flex;height:auto;max-height:none;min-height:280px}
+ #mapView.mobile-list-mode .results{max-height:none;min-height:170px;overflow:visible}
+ #mapView.mobile-list-mode .stop-row{min-height:58px;padding:11px 9px}
+ .side-top{padding:13px}.side-top h2{font-size:14px;margin-bottom:8px}.side-result{padding:12px}
+ .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .field input,.field select,.field textarea,.control{font-size:16px;min-height:44px}
+ .map-shell{height:min(64svh,540px);min-height:340px;border-radius:13px}
+ .map-toolbar{gap:5px;left:8px;right:8px;max-width:none;top:8px}
+ .map-toolbar button{flex:1;padding:6px 5px;min-height:40px;font-size:10px}
+ .offline-note{top:54px;left:8px;font-size:9px;max-width:70%}
+ .detail{position:absolute;left:6px;right:6px;bottom:8px;top:auto;width:auto;max-height:72%;padding:13px;border-radius:14px}
+ .detail-close{width:40px;height:40px}
+ .detail h2{font-size:15px}.detail-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .detail-buttons .btn{font-size:12px;min-height:44px;padding:7px 5px}
+ .detail-locations{max-height:180px;overflow:auto}.map-legend{bottom:8px;left:8px;right:8px}
+ .legend-inner{gap:5px;max-height:42px;overflow:hidden}.legend{font-size:9px}
+ .management-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:7px}
+ .management-tools .field:first-child{grid-column:1/-1!important}
+ .management-tools input,.management-tools select{min-width:0;max-width:none;width:100%}
+ #applyBulk{min-height:44px}
+ .panel-header{flex-wrap:wrap;padding:12px 13px}
+ .panel-header .header-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}
+ .panel-header .header-actions .btn{min-height:44px;white-space:normal;font-size:11px}
+ .panel-header h2{font-size:15px}
+ #manageView .scroll-table{overflow:visible}
+ #manageView .datatable{min-width:0;display:block;width:100%}
+ #manageView .datatable thead{display:none}
+ #manageView .datatable tbody{display:block}
+ #manageView .datatable tr{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:5px 8px;margin:9px 10px;border:1px solid #e2e8f1;border-radius:13px;background:white;padding:10px}
+ #manageView .datatable td{display:block;border:0;padding:2px 0;min-width:0;overflow-wrap:anywhere;font-size:12px}
+ #manageView .datatable td:nth-child(1){grid-column:1;grid-row:1}
+ #manageView .datatable td:nth-child(1) input{width:22px;height:22px}
+ #manageView .datatable td:nth-child(2){grid-column:2;grid-row:1;font-size:14px}
+ #manageView .datatable td:nth-child(2) .cell-muted{display:none}
+ #manageView .datatable td:nth-child(3){grid-column:2/-1;grid-row:2;font-size:13px;line-height:1.4}
+ #manageView .datatable td:nth-child(3) .cell-muted{white-space:normal;line-height:1.35}
+ #manageView .datatable td:nth-child(4){grid-column:3;grid-row:1;justify-self:end}
+ #manageView .datatable td:nth-child(5){grid-column:1/3;grid-row:3}
+ #manageView .datatable td:nth-child(5):before{content:'DSP · ';color:#78879a}
+ #manageView .datatable td:nth-child(6){grid-column:3;grid-row:3;text-align:right}
+ #manageView .datatable td:nth-child(6):before{content:'日均 · ';color:#78879a;font-weight:400}
+ #manageView .datatable td:nth-child(7){grid-column:1/3;grid-row:4}
+ #manageView .datatable td:nth-child(7):before{content:'最新货量 · ';color:#78879a}
+ #manageView .datatable td:nth-child(8){grid-column:3;grid-row:4;justify-self:end}
+ #manageView .datatable td:nth-child(9){grid-column:1/-1;grid-row:5;margin-top:5px;border-top:1px solid #ecf0f5;padding-top:10px}
+ #manageView .table-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #manageView .table-actions .btn{font-size:12px;min-height:44px;padding:6px 3px}
+ #manageView .table-empty{grid-column:1/-1!important}
+ .route-grid{grid-template-columns:1fr}
+ #routesView .scroll-table{overflow:visible}
+ #routesView .route-edits{min-width:0!important;display:block}
+ #routesView .route-edits thead{display:none}
+ #routesView .route-edits tbody{display:block}
+ #routesView .route-edits tr{display:grid;grid-template-columns:56px 1fr 1fr;gap:8px;border:1px solid #e1e8f1;border-radius:12px;padding:11px;margin:10px 11px;background:#fff}
+ #routesView .route-edits td{display:block;padding:2px 0;border:0;min-width:0}
+ #routesView .route-edits td:first-child{grid-column:1;grid-row:1}
+ #routesView .route-edits td:nth-child(2){grid-column:2;grid-row:1}
+ #routesView .route-edits td:nth-child(3){grid-column:3;grid-row:1}
+ #routesView .route-edits td:nth-child(4){grid-column:1/3;grid-row:2}
+ #routesView .route-edits td:nth-child(5){grid-column:3;grid-row:2;text-align:right}
+ #routesView .route-edits td:nth-child(6){grid-column:1/-1;grid-row:3}
+ #routesView .route-edits td:nth-child(2):before{content:'Route';display:block;font-size:10px;color:#77879c}
+ #routesView .route-edits td:nth-child(3):before{content:'Station';display:block;font-size:10px;color:#77879c}
+ #routesView .route-edits td:nth-child(4):before{content:'DSP';display:block;font-size:10px;color:#77879c}
+ #routesView .route-edits td:nth-child(5):before{content:'Stop 数';display:block;font-size:10px;color:#77879c}
+ #routesView .route-edits td input,#routesView .route-edits td select{min-width:0;font-size:16px;min-height:44px}
+ #routesView .route-edits td input[type=color]{width:44px;height:44px}
+ #routesView .route-edits td:nth-child(6) button{min-height:44px}
+ #historyView .scroll-table{overflow:visible}
+ #historyView .datatable{min-width:0;display:block}
+ #historyView .datatable thead{display:none}
+ #historyView .datatable tbody{display:block}
+ #historyView .datatable tr{display:grid;grid-template-columns:1fr auto;gap:6px;background:white;margin:9px 10px;padding:11px;border:1px solid #e1e8ef;border-radius:12px}
+ #historyView .datatable td{display:block;border:0;padding:1px 0;overflow-wrap:anywhere}
+ #historyView .datatable td:nth-child(1){grid-column:1;grid-row:1;color:#6a788c}
+ #historyView .datatable td:nth-child(2){grid-column:1;grid-row:2}
+ #historyView .datatable td:nth-child(3){grid-column:1;grid-row:3}
+ #historyView .datatable td:nth-child(4){grid-column:1/-1;grid-row:4}
+ #historyView .datatable td:nth-child(5){grid-column:1/-1;grid-row:5}
+ #historyView .datatable td:nth-child(6){grid-column:2;grid-row:1/4;align-self:center}
+ #historyView .datatable td:nth-child(6) button{min-height:44px}
+ dialog.modal{position:fixed;inset:0;margin:0!important;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;border:0;border-radius:0;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+ dialog.modal[open]{display:flex}
+ .modal-header{position:relative;flex:0 0 auto;padding:12px 14px;min-height:56px}
+ .modal-header button{min-width:44px;min-height:44px}
+ .modal-body{padding:13px 13px 18px;max-height:none!important;overflow-y:auto;flex:1;overscroll-behavior:contain}
+ dialog.modal>form{display:flex;flex-direction:column;min-height:0;flex:1}
+ dialog.modal>form .modal-body{min-height:0}
+ .modal-footer{flex:0 0 auto;position:relative;padding:10px 13px;background:#fff;box-shadow:0 -2px 10px #0a18320e;flex-wrap:wrap}
+ .modal-footer>div{flex:1;justify-content:end;min-width:0}
+ .modal-footer .btn{min-height:44px}
+ .loc-form{padding:12px 10px;min-width:0}
+ .loc-form .form-grid{grid-template-columns:1fr}
+ .loc-form-head{gap:10px}.loc-form-head button{min-height:42px}
+ .uploadline input{font-size:14px;min-height:46px}
+ .mobile-camera-in-editor{display:flex}
+ .photo-item{width:90px}.photo-item img{width:90px;height:75px}.photo-item button{width:28px;height:28px}
+ .photo-item small{font-size:10px;line-height:1.25;max-width:100%;white-space:normal;word-break:break-word}
+ .volume-dialog .scroll-table{overflow:visible!important;max-height:none!important}
+ #volumeDialog .scroll-table{overflow:visible!important;max-height:none!important}
+ #volumeDialog .datatable{min-width:0!important;display:block}
+ #volumeDialog .datatable thead{display:none}
+ #volumeDialog .datatable tbody{display:block}
+ #volumeDialog .datatable tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:13px;border:1px solid #e3eaf3;border-radius:12px;margin:9px 0;background:white}
+ #volumeDialog .datatable td{display:block;padding:0;border:0;min-width:0;overflow-wrap:anywhere}
+ #volumeDialog .datatable td:nth-child(1){grid-column:1;grid-row:1;font-size:15px}
+ #volumeDialog .datatable td:nth-child(2){grid-column:2;grid-row:1}
+ #volumeDialog .datatable td:nth-child(3){grid-column:1;grid-row:2}
+ #volumeDialog .datatable td:nth-child(3):before{content:'DSP: ';color:#8290a4}
+ #volumeDialog .datatable td:nth-child(4){grid-column:2;grid-row:2;text-align:right}
+ #volumeDialog .datatable td:nth-child(4):before{content:'日均: ';color:#8290a4}
+ #volumeDialog .datatable td:nth-child(5){grid-column:1/-1;grid-row:3}
+ #volumeDialog .datatable td:nth-child(5):before{content:'当日货量（件）';display:block;font-size:11px;color:#64748b;margin-bottom:4px}
+ #volumeDialog .datatable td:nth-child(6){grid-column:1/-1;grid-row:4}
+ #volumeDialog .datatable td:nth-child(6):before{content:'备注';display:block;font-size:11px;color:#64748b;margin-bottom:4px}
+ #volumeDialog .datatable td:nth-child(7){grid-column:1/-1;grid-row:5;justify-self:end}
+ #volumeDialog .volume-input,#volumeDialog .vol-note{width:100%!important;max-width:none;font-size:16px;min-height:44px}
+ .volume-controls .field{min-width:calc(50% - 8px)}
+ #volumeDialog .volume-controls .field:last-of-type{min-width:100%}
+ #auditDetail>div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+ .mobile-bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:0;right:0;bottom:0;z-index:1100;background:#fff;border-top:1px solid #dfe6ef;box-shadow:0 -5px 20px #10182813;padding:7px 4px calc(7px + env(safe-area-inset-bottom,0px));gap:2px}
+ .mobile-bottom-nav button{border:0;border-radius:10px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:2px;min-height:54px;font-size:10px;color:#5a6b83;font-weight:700}
+ .mobile-bottom-nav .nav-emoji{font-size:21px;line-height:24px}
+ .mobile-bottom-nav button.active{background:#edf3ff;color:#2055d5}
+ .mobile-bottom-nav .mobile-nav-create{color:#2254bb}
+ .mobile-bottom-nav .nav-plus{display:grid;place-items:center;border-radius:15px;background:#2563eb;color:#fff;font-weight:700;font-size:26px;width:43px;height:40px;line-height:1}
+ .mobile-quick-overlay:not([hidden]){display:block;position:fixed;inset:0;z-index:1099;background:#0f172a55}
+ .mobile-quick-panel:not([hidden]){display:grid;position:fixed;bottom:calc(75px + env(safe-area-inset-bottom,0px));left:12px;right:12px;z-index:1101;background:#fff;padding:15px;border:1px solid #dce4ef;border-radius:18px;box-shadow:0 8px 32px #13243b33;gap:7px}
+ .mobile-quick-panel>b{font-size:14px;padding:0 4px 5px}
+ .mobile-quick-panel button{text-align:left;background:#f6f8fc;border:1px solid #e7edf5;padding:12px;border-radius:10px;font-weight:750;min-height:54px}
+ .mobile-quick-panel button span{font-size:11px;font-weight:400;color:#708199;display:block;margin:3px 0 0 20px}
+}
+@media(max-width:370px){.stat{padding:7px}.stat-value{font-size:17px}.page-caption .header-actions .btn{font-size:11px}.map-toolbar button{font-size:9px}.mobile-photo-actions{grid-template-columns:1fr}}
+</style>
+<style>
+.survey-banner{background:#fff;border:1px solid #dce6f2;border-radius:12px;padding:12px 17px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.survey-banner>div{flex:1;min-width:0}.survey-banner b{font-size:13px}.survey-banner #surveyHeadline{font-size:12px;color:#305cc6;font-weight:750;margin-left:10px}.survey-meter{height:7px;background:#e9eef6;border-radius:99px;margin:8px 0 5px;overflow:hidden}.survey-meter i{display:block;height:100%;width:0%;border-radius:99px;background:#22a783;transition:width .25s}.survey-banner small{font-size:11px;color:#8490a1}
+.demo-alert{background:#fff7e5;border:1px solid #f0db9f;border-radius:10px;color:#8b601c;font-size:12px;padding:10px 15px;margin:0 0 13px;line-height:1.55}
+.survey-overview{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:14px}
+.survey-route-list{padding:10px 17px 17px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}.survey-route{border:1px solid #e5ebf4;border-radius:11px;padding:10px 12px;background:#fff;text-align:left}.survey-route:hover{background:#f6f9ff}.survey-route-top{display:flex;justify-content:space-between;align-items:center;gap:9px;font-size:12px}.survey-route small{color:#8190a3}.survey-route-meter{margin-top:8px;height:6px;border-radius:9px;background:#edf1f6;overflow:hidden}.survey-route-meter i{display:block;height:100%;border-radius:9px}
+.survey-people{padding:12px 16px;display:grid;gap:8px}.survey-person{display:flex;justify-content:space-between;font-size:12px;padding:8px 4px;border-bottom:1px solid #edf0f5}.survey-person b{font-size:15px}.survey-todo{padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.survey-todo button{padding:11px 12px;background:#fff;border:1px solid #e0e7f0;border-radius:10px;text-align:left;font-size:12px;min-width:0}.survey-todo button b{display:block;margin-bottom:5px}.survey-todo button small{color:#718197;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.survey-loc-indicator{font-size:10px;color:#a36a17;background:#fff4df;padding:3px 6px;border-radius:8px;margin-left:auto}.survey-loc-indicator.done{color:#178452;background:#e2f6ed}.survey-loc-indicator.progress{color:#375eb3;background:#e9effe}.survey-loc-action{display:block;margin-top:9px;max-width:100%;font-size:11px;padding:7px 10px;border-radius:8px;border:1px solid #c5d7ed;background:#f6faff;color:#2852a5;font-weight:700}.survey-loc-action.done{color:#9c4025;background:#fff7f5;border-color:#efdbd6}.survey-chip{display:inline-flex;padding:3px 7px;font-size:10px;color:#835a14;background:#fff3dd;border-radius:7px}.survey-chip.done{background:#e1f4ea;color:#16764b}.survey-chip.progress{background:#e5eeff;color:#315dad}
+@media(max-width:800px){.survey-overview{grid-template-columns:1fr}.survey-banner{padding:10px 11px}.survey-banner small{line-height:1.3;display:block}.survey-banner #surveyHeadline{margin-left:4px}.survey-route-list{grid-template-columns:1fr 1fr;padding:10px;gap:8px}.survey-todo{grid-template-columns:1fr 1fr;padding:10px}.survey-banner button{max-width:100px}}
+@media(max-width:410px){.survey-route-list,.survey-todo{grid-template-columns:1fr}.survey-banner #surveyHeadline{font-size:11px}}
+</style>
+<style>
+/* V1.9: map-first layout, de-emphasize field collection progress */
+#surveyBanner,.demo-alert{display:none!important}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px;margin-bottom:13px}
+.map-geo-notice{position:absolute;z-index:420;right:12px;top:58px;padding:7px 9px;background:rgba(255,255,255,.96);border:1px solid #e3e9f0;border-radius:9px;color:#5d6778;box-shadow:0 2px 8px rgba(0,0,0,.05);font-size:11px;max-width:220px;pointer-events:none}
+.loc-coord-ok{color:#16734b;font-weight:700}.loc-coord-missing{color:#a7651f;font-weight:700}
+.stop-row-unlocated{color:#a7651f;font-size:10px;margin-left:4px}
+@media(max-width:800px){.stats{display:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.map-geo-notice{font-size:10px;right:7px;top:48px;max-width:160px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<style>
+  #cloudGate[hidden]{display:none!important}
+  #cloudGate{position:fixed;inset:0;z-index:99999;background:#071b32be;display:flex;align-items:center;justify-content:center;padding:18px}
+  #cloudGatePanel{width:min(430px,100%);padding:26px;background:#fff;border-radius:18px;box-shadow:0 16px 55px #0f172a4f}
+  #cloudGatePanel h2{margin:0 0 9px;font-size:20px;color:#152642}
+  #cloudGatePanel p{line-height:1.6;color:#53647d;margin:0 0 18px;font-size:13px}
+  #cloudLoginForm{display:grid;gap:10px}
+  #cloudLoginForm input{padding:12px 13px;border:1px solid #ccd8e8;border-radius:9px;font-size:16px;width:100%}
+  #cloudLoginForm button{border:0;background:#255fdf;border-radius:9px;color:white;padding:12px;font-weight:700}
+  #cloudLoginError{color:#b91c1c;font-size:12px;min-height:18px}
+  #cloudStatus{font-weight:600;font-size:12px;padding:7px 10px;background:#eef4fd;border-radius:8px;color:#1e4b89;display:inline-flex;align-items:center;line-height:1.2}
+  #cloudStatus[data-kind="ok"]{background:#e3f8ed;color:#14633a}
+  #cloudStatus[data-kind="warn"]{background:#fff7dd;color:#8a6416}
+  #cloudStatus[data-kind="error"]{background:#ffeaea;color:#aa3030}
+
+.gofo-role-pill{border:1px solid #60708d;border-radius:20px;padding:6px 10px;color:#eef5ff;font-size:11px;white-space:nowrap}
+.gofo-password-dialog{width:min(430px,calc(100% - 28px));border:1px solid #dbe4f1;border-radius:16px;padding:0;color:#18243a;box-shadow:0 24px 60px #0b17264f}
+.gofo-password-dialog::backdrop{background:#041427b8}
+.gofo-password-head{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid #e1e7f0}
+.gofo-password-head h2{font-size:18px;margin:0}.gofo-password-form{padding:18px 20px;display:grid;gap:13px}
+.gofo-password-form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#40516e}
+.gofo-password-form input,.gofo-password-form select{min-height:44px;border:1px solid #d1dbea;border-radius:9px;padding:9px 11px;width:100%;font-size:16px;background:#fff;color:#15223a}
+#gofoPasswordMessage{font-size:12px;color:#274d86;line-height:1.45;min-height:20px}
+.gofo-viewer [data-view="manage"],.gofo-viewer [data-view="routes"],.gofo-viewer [data-view="history"],.gofo-viewer [data-view="survey"],
+.gofo-viewer .header-actions,.gofo-viewer #mobileQuickOpen,.gofo-viewer #mobileQuickPanel,.gofo-viewer #mobileQuickOverlay,
+.gofo-viewer #headExport,.gofo-viewer #gofoPasswordSettings,
+.gofo-viewer [data-edit],.gofo-viewer [data-view-history],.gofo-viewer [data-mobile-photo],.gofo-viewer [data-volume],.gofo-viewer [data-gps-s],
+.gofo-viewer #gpsTop,.gofo-viewer #addStopTop,.gofo-viewer #exportCsvTop,.gofo-viewer #openSurvey{display:none!important}
+.gofo-viewer #cloudStatus{white-space:normal}
+</style>
+<div id="cloudGate" role="dialog" aria-modal="true" aria-labelledby="cloudTitle">
+ <div id="cloudGatePanel"><h2 id="cloudTitle">连接团队数据</h2><p id="cloudDescription">编辑密码可管理货代；只读密码只能查看。</p>
+ <form id="cloudLoginForm"><label for="cloudPassword" style="font-size:12px;font-weight:700;color:#33465d">访问密码（编辑 / 只读）</label>
+ <input id="cloudPassword" type="password" autocomplete="off" placeholder="输入团队通行码" required>
+ <button id="cloudLoginButton" type="submit">进入地图</button><div id="cloudLoginError" aria-live="polite"></div></form>
+ <p style="font-size:11px;margin-top:14px">没有密码将无法访问共享货代数据。密码只在Supabase服务器验证，不保存在网站文件。</p></div>
+</div>
+<dialog id="gofoPasswordDialog" class="gofo-password-dialog" aria-labelledby="gofoPasswordTitle">
+ <div class="gofo-password-head"><h2 id="gofoPasswordTitle">🔑 修改访问密码</h2><button type="button" id="gofoPasswordClose" class="btn btn-small" aria-label="关闭">✕</button></div>
+ <form id="gofoChangePasswordForm" class="gofo-password-form">
+  <p class="help">只有持有站点负责人管理密钥的人才能修改编辑或只读密码。修改后旧密码立即失效。</p>
+  <label>修改哪一种密码？<select id="gofoPasswordRole" required><option value="editor">✏️ 编辑密码</option><option value="viewer">👁️ 只读密码</option></select></label>
+  <label>负责人管理密钥（不发给员工）<input type="password" id="gofoCurrentCode" minlength="12" autocomplete="off" required></label>
+  <label>新密码（10–128字符）<input type="password" id="gofoNewCode" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+  <label>重复新密码<input type="password" id="gofoRepeatCode" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+  <button type="submit" class="btn btn-primary" id="gofoPasswordSubmit">保存新密码</button>
+  <div id="gofoPasswordMessage" role="status" aria-live="polite"></div>
+ </form>
+</dialog>
+<header class="app-header">
+ <div class="brand"><div class="brand-mark">G<span style="font-size:10px;letter-spacing:0">●</span></div><div><strong>GOFO Freight Map</strong><small>FREIGHT FORWARDER MANAGEMENT</small></div></div>
+ <nav class="tabs" aria-label="主导航">
+  <button class="tab active" data-view="map">🗺️ 地图</button><button class="tab" data-view="manage">📋 货代管理</button><button class="tab" data-view="survey">📊 统计</button><button class="tab" data-view="routes">🧭 区域 & DSP</button><button class="tab" data-view="history">🕘 修改记录</button>
+ </nav><div class="head-end"><span class="demo-pill">GOFO TEAM · V2.1</span><span id="gofoRoleTag" class="gofo-role-pill">未登录</span><span id="cloudStatus" role="status" aria-live="polite">正在检查同步配置…</span><button class="head-btn" id="gofoPasswordSettings" type="button" hidden>🔑 修改密码</button><button class="head-btn" id="headExport">导出备份 ↓</button></div>
+</header>
+<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="手机主导航">
+  <button type="button" data-view="map" class="active" aria-label="地图"><span class="nav-emoji">🗺️</span><span>地图</span></button>
+  <button type="button" data-view="manage" aria-label="货代管理"><span class="nav-emoji">📋</span><span>货代</span></button>
+  <button type="button" class="mobile-nav-create" id="mobileQuickOpen" aria-label="打开现场快捷操作" aria-expanded="false"><span class="nav-plus">＋</span><span>现场</span></button>
+  <button type="button" data-view="routes" aria-label="区域DSP"><span class="nav-emoji">📊</span><span>区域</span></button>
+  <button type="button" data-view="history" aria-label="修改历史"><span class="nav-emoji">🕘</span><span>记录</span></button>
+</nav>
+<div class="mobile-quick-overlay" id="mobileQuickOverlay" hidden></div>
+<div class="mobile-quick-panel" id="mobileQuickPanel" role="group" aria-label="现场快捷操作" hidden>
+ <b>现场操作</b>
+ <button type="button" id="mobileActionGps">📍 GPS 现场打点 <span>定位并关联 Stop</span></button>
+ <button type="button" id="mobileActionPhoto">📷 现场拍照 <span>拍照自动编号</span></button>
+ <button type="button" id="mobileActionAdd">➕ 新增货代 / 地址 <span>填写资料与上传照片</span></button>
+ <button type="button" id="mobileActionSurvey">✅ 查看调查进度 <span>确认Stop地址完成情况</span></button>
+ <button type="button" id="mobileActionVolume">📦 填写每日货量 <span>按 Stop 记录</span></button>
+</div>
+<main>
+ <div class="page-caption"><div><h1 id="pageTitle">货代地图 <span style="font-weight:400;color:#9aa5b3;font-size:16px">/ MIA01</span></h1><p id="pageHint">F01–F15按路线配色 · 可切换启用、禁用、取消 · 点击查看地址及坐标</p></div><div class="header-actions"><button class="btn btn-gps" id="gpsTop">📍 到现场打点</button><button class="btn" id="exportCsvTop">导出 CSV</button><button class="btn btn-primary" id="addStopTop">＋ 新增货代 / Stop</button></div></div>
+ <section class="stats" aria-label="数量统计"><div class="stat"><div class="stat-label">Stop 数量</div><div class="stat-value" id="kStops">—</div></div><div class="stat"><div class="stat-label">实际地址 / Location</div><div class="stat-value" id="kLoc">—</div></div><div class="stat"><div class="stat-label">启用地址 · 已有坐标</div><div class="stat-value" id="kGeo">—</div></div><div class="stat"><div class="stat-label">参考日均 · 订单（283个Stop）</div><div class="stat-value" id="kVolume">—</div></div></section>
+ <div class="survey-banner" id="surveyBanner" hidden>
+ <div><b>现场核查（可选）</b> <span id="surveyHeadline">0 / 0 Stop 完成</span><div class="survey-meter"><i id="surveyBar"></i></div><small id="surveySubline">按实际 Location 确认，多个地址全部完成才算整个 Stop 完成</small></div>
+ <button class="btn btn-small" id="openSurvey">查看进度 →</button>
+</div>
+<div id="ffStateBar" class="ff-state-bar" aria-label="货代状态统计"><button type="button" data-ffstat="active" class="ff-state-pill active">✅ 启用 <strong id="ffActiveCount">—</strong></button><button type="button" data-ffstat="disabled" class="ff-state-pill">⛔ 禁用 <strong id="ffDisabledCount">—</strong></button><button type="button" data-ffstat="cancelled" class="ff-state-pill">◌ 取消 <strong id="ffCancelledCount">—</strong></button><button type="button" data-ffstat="" class="ff-state-pill">全部 <strong id="ffAllCount">—</strong></button><span class="ff-status-help">相同Stop的停用地址保留在详情里</span></div>
+<div id="demoAlert" class="demo-alert" hidden><strong>已按最新 MIA01 维护表更新</strong> · 已按最新版保留全部启用、禁用、取消 Stop 及关联地址；地图提供启用 / 禁用 / 取消切换，存在坐标的各状态地址都可以打点显示。近30天货量按Stop统计一次；已有坐标可直接使用；来源为历史地址匹配的坐标建议在地图上核对。</div>
+<section id="mapView" class="view">
+<div class="mobile-map-switch" aria-label="手机地图显示切换">
+ <button type="button" id="mobileMapTab" class="active" aria-pressed="true">🗺️ 地图</button>
+ <button type="button" id="mobileListTab" aria-pressed="false">☷ 清单与筛选</button>
+</div>
+  <div class="map-layout">
+   <aside class="sidebar"><div class="side-top"><h2>查找货代</h2><div class="field"><input id="mapSearch" class="search-input" placeholder="名称、Stop、地址、ZIP…" aria-label="搜索货代"></div><div class="filter-grid"><div class="field"><label for="mapRoute">Route</label><select id="mapRoute"></select></div><div class="field"><label for="mapDsp">DSP</label><select id="mapDsp"></select></div><div class="field"><label for="mapStatus">状态</label><select id="mapStatus"><option value="">全部状态</option><option value="active" selected>已启用</option><option value="pending">待确认</option><option value="disabled">已禁用</option><option value="cancelled">已取消</option><option value="closed">永久关闭</option><option value="archived">已归档</option></select></div><div class="field"><label for="mapZip">ZIP</label><input id="mapZip" placeholder="如 33166"></div><div class="field" style="grid-column:1/-1"><label for="mapSurvey">位置坐标</label><select id="mapSurvey"><option value="">全部位置</option><option value="located">已有坐标</option><option value="unlocated">待补坐标</option></select></div></div></div><div class="side-result"><span id="resultSummary">—</span><button class="btn btn-small" id="resetFilter">重置筛选</button></div><div class="results" id="stopResults"></div></aside>
+   <div class="map-column"><div class="map-shell" id="mapShell"><div id="leafletMap" class="map-surface" style="display:none"></div><div id="fallbackMap" class="map-surface fall-map"></div><div id="mapGeoNotice" class="map-geo-notice" role="status"></div><div id="offlineNote" class="offline-note">按真实GPS位置分布 · 地图底图需联网</div><div class="map-toolbar"><button id="modeStops" class="on">按 Stop</button><button id="modeLocations">按地址</button><button id="fitMap">◎ 显示全部</button><button id="gpsMap" class="gps-map-btn">📍 现场打点</button></div><div id="detail" class="detail" hidden></div><div class="map-legend"><div class="legend-inner" id="legend"></div></div><div id="fallZoom" class="fall-float"><button id="zoomIn" title="放大">+</button><button id="zoomOut" title="缩小">−</button></div></div><p class="metric-footer">有坐标的地址可直接查看地图，无需为了定位单独去现场；缺坐标的地址仍可通过列表打开Google Maps核对。GPS和营业时间核实是两回事。</p></div>
+  </div>
+ </section>
+ <section id="manageView" class="view" hidden><div class="panel"><div class="panel-header"><h2>货代清单 <span class="muted mini" id="manageCount"></span></h2><div class="header-actions"><button class="btn btn-small" id="importBtn">↑ 导入 CSV / JSON</button><button class="btn btn-small" id="ffDisabledOpen" type="button">⛔ 禁用 / 取消地址记录</button><button class="btn btn-small" id="openVolume">📦 填写货量</button><button class="btn btn-small" id="exportVolume">导出货量 CSV</button><button class="btn btn-small" id="exportGPS">导出现场打点 CSV</button><button class="btn btn-small" id="exportStopSummary">导出 Stop 汇总</button><button class="btn btn-small" id="exportPhotos">批量导出照片 ZIP</button></div></div><div class="management-tools"><div class="field" style="flex:1;min-width:170px"><input id="manageSearch" placeholder="搜索名称 / Stop / 地址"></div><select class="control" id="manageRoute" aria-label="筛选路线"></select><select class="control" id="manageSurvey" aria-label="筛选调查状态"><option value="">全部调查状态</option><option value="not_started">未调查</option><option value="progress">进行中</option><option value="done">已完成</option></select><select class="control" id="manageStatus" aria-label="筛选状态"><option value="">全部状态</option><option value="active">已启用</option><option value="pending">待确认</option><option value="disabled">已禁用</option><option value="cancelled">已取消</option><option value="closed">永久关闭</option><option value="archived">已归档</option></select><select class="control" id="bulkAction" aria-label="批量操作"><option value="">批量操作…</option><option value="route">调整路线</option><option value="dsp">调整 DSP</option><option value="active">批量启用</option><option value="disabled">批量禁用</option><option value="cancelled">批量取消</option><option value="pending">设为待确认</option></select><button class="btn btn-small" id="applyBulk">执行</button></div><div class="scroll-table"><table class="datatable"><thead><tr><th><input type="checkbox" id="checkAll" aria-label="全选当前筛选"></th><th>Stop</th><th>货代 / 地址</th><th>Route</th><th>DSP</th><th>参考日均量</th><th>最近录入</th><th>状态</th><th>操作</th></tr></thead><tbody id="manageRows"></tbody></table></div><div class="note">同一个 Stop 可以关联多个不同门牌。列表按 Stop 统计。货量同样按 Stop 记录，一个 Stop 有多个地址也只计一次；没有填写的显示「—」，不当作 0。</div></div></section>
+ <section id="surveyView" class="view" hidden>
+ <div class="survey-overview">
+   <div class="panel"><div class="panel-header"><h2>📊 各路线调查进度</h2><span class="muted mini">实时统计 · 按 Stop 汇总</span></div><div id="surveyRoutes" class="survey-route-list"></div></div>
+   <div class="panel"><div class="panel-header"><h2>👥 运营采集统计</h2><span class="muted mini">仅统计已确认完成的地址</span></div><div id="surveyPeople" class="survey-people"></div><div class="note">所有运营人员都可以编辑。完成记录自动保存操作人和时间；操作人当前为手工填写，并非实名验证。</div><div class="panel-pad"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="surveyOnlyOpen">只看未完成 →</button><button class="btn" id="surveyToHistory">修改记录 →</button><button class="btn" id="surveyToRoutes">路线 & DSP →</button></div></div></div>
+ </div>
+ <div class="panel" style="margin-top:14px"><div class="panel-header"><h2>待调查清单</h2><span id="surveyTodoCount" class="muted mini"></span></div><div class="survey-todo" id="surveyTodo"></div></div>
+</section>
+<section id="routesView" class="view" hidden><div class="route-grid"><div class="panel"><div class="panel-header"><h2>路线 & 区域配置</h2><span class="muted mini">可修改代码、颜色、DSP，也能新增路线</span></div><div class="scroll-table"><table class="datatable route-edits" style="min-width:630px"><thead><tr><th>颜色</th><th>Route</th><th>Station</th><th>负责 DSP</th><th>Stop</th><th>状态 / 操作</th></tr></thead><tbody id="routeRows"></tbody></table></div><div class="note">路线不是写死的：新增 F16 或重新分配 DSP 后地图立即更新。区域边界绘制将在后续版本加入；当前通过调整 Stop 路线维护实际归属。</div></div><aside style="display:flex;flex-direction:column;gap:14px"><div class="panel"><div class="panel-header"><h2>＋ 新增路线</h2></div><form class="panel-pad form-grid" id="addRouteForm"><div class="field"><label>Route Code</label><input id="newRouteCode" placeholder="F16" required maxlength="10"></div><div class="field"><label>标记颜色</label><input type="color" id="newRouteColor" value="#0e7490" style="height:39px;padding:4px"></div><div class="field"><label>Station</label><input id="newRouteStation" value="MIA01" required></div><div class="field"><label>DSP</label><select id="newRouteDsp"></select></div><button class="btn btn-primary wide" type="submit">新增路线</button></form></div><div class="panel"><div class="panel-header"><h2>DSP 名单</h2></div><div class="panel-pad"><p class="help">DSP 可以新增、更改。当前初始数据没有可信的 DSP 分配，因此全部显示「未分配」，由管理员维护。</p><div class="dsps" id="dspChips"></div><div class="field" style="margin-top:13px"><label>新增 DSP 缩写</label><div style="display:flex;gap:6px"><input id="newDsp" placeholder="例如 NEW"><button class="btn" id="addDsp" type="button">添加</button></div></div></div></div></aside></div></section>
+ <section id="historyView" class="view" hidden><div class="panel"><div class="panel-header"><h2>修改历史 / Audit Log</h2><div class="header-actions"><button class="btn btn-small" id="actorBtn">操作人：未署名运营人员</button><button class="btn btn-small" id="exportAudit">导出记录 CSV</button></div></div><div class="management-tools"><input class="control" id="auditSearch" placeholder="搜索操作、货代、Stop、原因" style="max-width:380px"><span class="help">保留变更前后记录；团队模式中的修改会同步到共享数据库。</span></div><div class="scroll-table"><table class="datatable"><thead><tr><th>时间</th><th>操作人</th><th>操作</th><th>对象</th><th>原因 / 详情</th><th>查看</th></tr></thead><tbody id="auditRows"></tbody></table></div></div></section>
+</main>
+<input type="file" id="importFile" accept=".csv,.json,application/json,text/csv" hidden>
+<dialog id="mobilePhotoDialog" class="modal mobile-photo-dialog" aria-labelledby="mobilePhotoTitle">
+ <div class="modal-header"><h2 id="mobilePhotoTitle">📷 现场拍照</h2><button id="mobilePhotoClose" type="button" aria-label="关闭">✕</button></div>
+ <div class="modal-body">
+   <p class="help" style="font-size:13px;margin:0 0 15px">先选择 Stop 和具体地址。拍照或从相册选图后会自动编号并保存。</p>
+   <div class="field"><label for="mobilePhotoFind">搜索 Stop / 货代</label><input id="mobilePhotoFind" autocomplete="off" placeholder="例如 F1-1、ABC Cargo"></div>
+   <div class="field" style="margin-top:11px"><label for="mobilePhotoStop">选择 Stop</label><select id="mobilePhotoStop"></select></div>
+   <div class="field" style="margin-top:11px"><label for="mobilePhotoLocation">选择具体地址 / Location</label><select id="mobilePhotoLocation"></select></div>
+   <div class="mobile-photo-next" id="mobilePhotoNext">上传后按 Stop 自动编号</div>
+   <div class="mobile-photo-actions">
+      <button class="btn btn-primary" id="mobileTakePhoto" type="button">📷 打开相机</button>
+      <button class="btn" id="mobileChoosePhotos" type="button">🖼️ 从相册选择</button>
+   </div>
+   <input type="file" accept="image/*" capture="environment" id="mobileCameraInput" hidden aria-label="用相机拍摄货代照片">
+   <input type="file" accept="image/*" multiple id="mobileGalleryInput" hidden aria-label="从相册选择货代照片">
+   <p class="help" style="margin-top:12px">照片可在货代编辑页更改或删除。同一 Stop 下不同地址共用连续编号，导出时附带地址索引。</p>
+   <div id="mobilePhotoMessage" role="status" aria-live="polite" class="mobile-photo-message"></div>
+ </div><div class="modal-footer"><button class="btn" type="button" id="mobilePhotoDone">完成</button></div>
+</dialog>
+<dialog id="editDialog" class="modal"><div class="modal-header"><h2 id="editTitle">编辑货代</h2><button id="closeEdit" type="button" aria-label="关闭">✕</button></div><form id="editForm"><div class="modal-body"><div class="form-grid"><div class="field"><label>货代名称 / Business Name</label><input name="name" id="editName" required placeholder="货代名称（未核实时可填待确认）"></div><div class="field"><label>Stop Code</label><input name="stopCode" id="editStop" required placeholder="如 12 或 12-2"></div><div class="field"><label>所属 Route</label><select id="editRoute" name="route"></select></div><div class="field"><label>DSP（可选，默认继承路线）</label><select id="editDsp" name="dsp"></select></div><div class="field"><label>状态</label><select id="editStatus" name="status"><option value="pending">待确认</option><option value="active">启用</option><option value="disabled">禁用</option><option value="cancelled">取消</option><option value="closed">永久关闭</option><option value="archived">归档</option></select></div><div class="field"><label>禁用 / 更改原因</label><input id="editReason" name="reason" placeholder="禁用时必须填写原因"></div><div class="field"><label>参考日均货量（件/天）</label><input id="editAvgDaily" type="number" min="0" max="999999999" step="1" placeholder="留空 = 未录入"><span class="help">手动维护的参考值，非系统实时货量</span></div><div class="field wide"><label>备注 / Delivery Notes</label><textarea id="editNotes" name="notes" rows="2" placeholder="司机注意事项、搬迁说明等"></textarea></div></div><div class="hr"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><strong>实际地址 / Locations</strong><button class="btn btn-small" id="addLocation" type="button">＋ 增加一个地址</button></div><p class="help">一条 Stop 可包含多个相邻门牌。每个地址独立维护 GPS、收货说明、营业时间和照片。</p><div id="locationForms"></div></div><div class="modal-footer"><div><button type="button" class="btn btn-danger" id="archiveStop">归档此 Stop</button></div><div><button type="button" class="btn" id="cancelEdit">取消</button><button type="submit" class="btn btn-primary" id="saveEdit">保存修改</button></div></div></form></dialog>
+<dialog id="gpsDialog" class="modal gps-dialog" aria-labelledby="gpsTitle">
+ <div class="modal-header"><h2 id="gpsTitle">📍 到现场打点</h2><button id="closeGPS" type="button" aria-label="关闭">✕</button></div>
+ <form id="gpsForm"><div class="modal-body">
+  <p class="help gps-intro">到达货代门口后，手机获取当前GPS。<b>先记录实际位置，再决定是否修正地址。</b>不会持续追踪。</p>
+  <div class="gps-coordinate-card"><div class="gps-coordinate-head"><strong>① 现场位置</strong><span id="gpsStatus" aria-live="polite">尚未定位</span></div>
+  <div id="gpsCoordinate" class="gps-coordinate-value">—</div>
+  <div id="gpsAccuracy" class="help">定位精度和时间将在这里显示</div>
+  <button id="gpsCapture" class="btn btn-primary gps-capture" type="button">◎ 获取我当前的位置</button></div>
+  <div class="hr"></div><div class="field"><label for="gpsFind">② 关联到哪个货代 / Stop？</label><input id="gpsFind" placeholder="搜索 Stop、货代名称或路线…" autocomplete="off" aria-label="搜索货代"></div>
+  <div class="field" style="margin-top:8px"><select id="gpsStop" required aria-label="选择关联货代"><option value="">请选择一个 Stop</option></select></div>
+  <div class="hr"></div><div class="field"><label for="gpsMode">③ 保存方式</label>
+  <select id="gpsMode"><option value="visit">仅记录现场打点（不修改现有地址）</option><option value="update">修正已维护地址的GPS坐标</option><option value="add">新增此 Stop 的关联地址</option></select></div>
+  <div id="gpsUpdateFields" class="gps-extra" hidden><div class="field"><label for="gpsExistingLocation">选择要修正的已有地址</label><select id="gpsExistingLocation"></select></div><p class="help">保存后原坐标会留在修改日志，可供复盘。请确认是正确的收货入口。</p></div>
+  <div id="gpsAddFields" class="gps-extra" hidden><div class="field"><label for="gpsNewAddress">新地点完整地址 *</label><input id="gpsNewAddress" placeholder="例如 8403 NW 70th St, Miami, FL"></div><div class="form-grid" style="margin-top:9px"><div class="field"><label for="gpsNewSuite">Suite / Unit</label><input id="gpsNewSuite" placeholder="仓库 B"></div><div class="field"><label for="gpsNewZip">ZIP</label><input id="gpsNewZip" placeholder="33166" inputmode="numeric"></div></div></div>
+  <div class="field" style="margin-top:13px"><label for="gpsNote">现场备注（选填）</label><input id="gpsNote" maxlength="350" placeholder="例如：后门才是收货口 / 两个仓库相邻"></div>
+  <p class="help gps-tip">定位精度通常会受到建筑、室内环境和手机信号影响。请站在实际收货入口附近打点，并核对地图位置。照片可在货代编辑页上传。</p>
+ </div><div class="modal-footer"><span class="help" id="gpsFooterStatus">尚未获取GPS坐标</span><div><button type="button" class="btn" id="cancelGPS">取消</button><button type="submit" class="btn btn-primary" id="saveGPS" disabled>保存打点</button></div></div></form>
+</dialog>
+<dialog id="volumeDialog" class="modal" style="width:min(1040px,calc(100% - 24px))"><div class="modal-header"><h2>📦 货量录入 · 按 Stop</h2><button id="closeVolume" type="button" aria-label="关闭">✕</button></div><div class="modal-body"><p class="help" style="margin:0 0 13px">选择日期后逐个填写件数。支持填 0；留空表示尚未登记。一个 Stop 多个地址不会重复计数。</p><div class="volume-controls"><div class="field"><label for="volumeDate">货量日期</label><input type="date" id="volumeDate" required></div><div class="field"><label for="volumeRoute">Route</label><select id="volumeRoute"></select></div><div class="field" style="flex:2;min-width:170px"><label for="volumeSearch">搜索 Stop / 货代</label><input id="volumeSearch" placeholder="F01-12 / 名称"></div><button type="button" class="btn btn-small" id="volumeShowAll" hidden>显示当前路线全部</button></div><div class="volume-totals" id="volumeHint">—</div><div class="scroll-table" style="max-height:390px"><table class="datatable" style="min-width:660px"><thead><tr><th>Stop</th><th>货代</th><th>DSP</th><th>参考日均</th><th>当日货量（件）</th><th>备注</th><th>操作</th></tr></thead><tbody id="volumeRows"></tbody></table></div></div><div class="modal-footer"><div class="help">只保存有变化的记录 · 保存后可在修改记录中复盘</div><div><button class="btn" id="cancelVolume" type="button">关闭</button><button class="btn btn-primary" id="saveVolume" type="button">保存货量</button></div></div></dialog>
+<dialog id="auditDialog" class="modal" style="max-width:680px"><div class="modal-header"><h2>修改详情</h2><button type="button" id="closeAudit">✕</button></div><div class="modal-body" id="auditDetail"></div><div class="modal-footer"><span class="help">修改前后快照用于复盘。</span><button class="btn" id="closeAuditBottom">关闭</button></div></dialog>
+<style>.ff-state-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.ff-state-pill{border:1px solid #dbe5ef;background:#fff;color:#36455b;font-size:13px;padding:8px 13px;border-radius:10px;min-height:42px;cursor:pointer}.ff-state-pill.active{border-color:#6595ed;background:#edf4ff;color:#184da0}.ff-state-pill strong{font-size:16px;margin-left:4px}.ff-status-help{font-size:12px;color:#63748b;margin-left:4px}@media(max-width:560px){.ff-state-bar{gap:6px}.ff-state-pill{flex:1;padding:8px 5px;min-width:0;font-size:12px}.ff-status-help{width:100%}}.ff-reg-row{background:#fff;border-bottom:1px solid #e6ecf3;padding:10px 6px;line-height:1.5;font-size:13px}.ff-reg-row small{display:block;color:#6b7280}.ff-reg-dialog{width:min(700px,calc(100% - 18px));max-height:85svh}.ff-reg-dialog input{width:100%;min-height:44px;font-size:16px;border:1px solid #ccd7e3;padding:10px 12px;border-radius:9px}.ff-reg-list{max-height:60svh;overflow-y:auto;padding:2px 8px}</style><dialog class="modal ff-reg-dialog" id="ffDisabledDialog"><div class="modal-header"><h2>⛔ 禁用 / 取消地址库</h2><button type="button" id="ffDisabledClose">✕</button></div><div class="modal-body"><p class="help" id="ffDisabledSummary"></p><input id="ffDisabledSearch" type="search" placeholder="搜索F编号、地址或禁用原因"><div class="ff-reg-list" id="ffDisabledList"></div></div></dialog>
+<script>const INITIAL_DATA={"station":"MIA01","version":"V1.9","lastActiveSource":"mia货代(1).xlsx · 2026-10-28","dataSource":"2026-10-28最新MIA01启用/禁用/取消地址 + 2026-09-27—10-26 Active Stop订单量；从历史地址记录匹配可用坐标，未匹配的仍待定位","previewOnly":false,"notCertifiedActiveList":false,"territories":[{"id":"F01","code":"F01","station":"MIA01","dsp":"","color":"#2563eb","active":true},{"id":"F02","code":"F02","station":"MIA01","dsp":"","color":"#e67e22","active":true},{"id":"F03","code":"F03","station":"MIA01","dsp":"","color":"#8b5cf6","active":true},{"id":"F04","code":"F04","station":"MIA01","dsp":"","color":"#16a34a","active":true},{"id":"F05","code":"F05","station":"MIA01","dsp":"","color":"#dfb122","active":true},{"id":"F06","code":"F06","station":"MIA01","dsp":"","color":"#ec4899","active":true},{"id":"F07","code":"F07","station":"MIA01","dsp":"","color":"#0891b2","active":true},{"id":"F08","code":"F08","station":"MIA01","dsp":"","color":"#dc2626","active":true},{"id":"F09","code":"F09","station":"MIA01","dsp":"","color":"#6366f1","active":true},{"id":"F10","code":"F10","station":"MIA01","dsp":"","color":"#65a30d","active":true},{"id":"F11","code":"F11","station":"MIA01","dsp":"","color":"#0d9488","active":true},{"id":"F12","code":"F12","station":"MIA01","dsp":"","color":"#b45309","active":true},{"id":"F13","code":"F13","station":"MIA01","dsp":"","color":"#9333ea","active":true},{"id":"F14","code":"F14","station":"MIA01","dsp":"","color":"#475569","active":true},{"id":"F15","code":"F15","station":"MIA01","dsp":"","color":"#be185d","active":true}],"dsps":["AFT","ECL","OEC","SOX","GOD","WME","JET","SDI","ABI","DAC","PFF","CXK","PFC","ELD","GLP","PPS","OTD"],"ignoredLegacyCount":0,"stops":[],"activity":[],"disabledRegistry":[]};</script>
+<script src="config.js"></script>
+<script src="cloud-sync.js"></script>
+<script src="photo-storage.js"></script>
+<script>
+(function(){'use strict';
+const STORE='gofo-freight-map-v19-states';
+const $=(id)=>document.getElementById(id);
+const esc=(v)=>String(v==null?'':v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const deep=v=>JSON.parse(JSON.stringify(v));
+let state;try{const saved=window.GOFO_CLOUD_ENABLED?null:localStorage.getItem(STORE);state=saved?JSON.parse(saved):deep(INITIAL_DATA);}catch(e){state=deep(INITIAL_DATA)};
+if(!state || !state.stops || !state.territories)state=deep(INITIAL_DATA);
+let currentView='map',selectedId=null,displayMode='stop',mapInst=null,mapLayer=null,leafletReady=false,mapFallbackZoom=1,mapFallbackPan={x:0,y:0},editWorking=null,pendingUploads=0;
+const selectedBulk=new Set();
+const STATUS={active:'已启用',disabled:'已禁用',pending:'待确认',closed:'永久关闭',archived:'已归档',cancelled:'已取消'};
+const DAYS=[['mon','周一'],['tue','周二'],['wed','周三'],['thu','周四'],['fri','周五'],['sat','周六'],['sun','周日']];
+const currentActor=()=>{try{return localStorage.getItem('gofo-team-actor')||'未署名运营人员';}catch{return '未署名运营人员';}};
+const now=()=>new Date().toISOString();const getRoute=id=>state.territories.find(t=>t.code===id);
+const routeColor=id=>(getRoute(id)||{}).color||'#64748b';
+const getDSP=st=>st.dspOverride||(getRoute(st.route)||{}).dsp||'未分配';
+const dispCode=s=>(s||'').replace(/^F0?(\d+)$/,(_,a)=>'F'+String(a).padStart(2,'0'));
+function surveyStatus(s){
+ const locs=(s.locations||[]).filter(l=>l.status==='active');
+ if(!locs.length)return 'not_started';
+ if(locs.every(l=>l.surveyStatus==='done'))return 'done';
+ if(locs.some(l=>l.surveyStatus==='done'||l.surveyStatus==='progress'||l.surveyStatus==='in_progress'))return 'progress';
+ return 'not_started';
+}
+const surveyLabels={not_started:'未调查',progress:'进行中',done:'已完成'};
+function surveyChip(s){let status=surveyStatus(s);return `<span class="survey-chip ${status}">${surveyLabels[status]}</span>`}
+function surveyCounts(){const rows=state.stops.filter(s=>s.status==='active');return {total:rows.length,done:rows.filter(s=>surveyStatus(s)==='done').length,progress:rows.filter(s=>surveyStatus(s)==='progress').length};}
+function setSurveyLocation(stopId,locationId){
+ if(window.GOFO_ACCESS_ROLE==='viewer')return;
+ const s=state.stops.find(x=>x.id===stopId),l=s?.locations?.find(x=>x.id===locationId);if(!s||!l)return;
+ if(s.status!=='active'||l.status!=='active'){alert('停用或取消地址不能计入当前调查进度。');return;} const done=l.surveyStatus==='done';
+ if(!done){
+  let missing=[];
+  if(!Number.isFinite(l.lat)||!Number.isFinite(l.lng))missing.push('准确GPS');
+  if(!(l.photos||[]).length)missing.push('现场照片');
+  if(!l.hours?.mon)missing.push('营业时间');
+  if(missing.length&&!confirm(`当前地点缺少${missing.join('、')}。仍标记为已完成调查吗？请确保已现场核实。`))return;
+ }else if(!confirm('将此地址重新设为待调查？'))return;
+ const old=deep(s); l.surveyStatus=done?'not_started':'done';l.surveyedBy=done?'':currentActor();l.surveyedAt=done?'':now();
+ s.updatedAt=now();record(done?'撤销完成调查':'现场调查已完成',`${s.route}-${s.stopCode} · ${l.address}`,old,s,'逐地址调查确认');persist();renderAll();
+}
+function renderSurvey(){
+ const c=surveyCounts();$('surveyHeadline').textContent=`${c.done} / ${c.total} Stop 完成 · ${c.total?Math.round(c.done/c.total*100):0}%`;
+ $('surveyBar').style.width=(c.total?100*c.done/c.total:0)+'%';$('surveySubline').textContent=`进行中 ${c.progress} 个 · 未开始 ${c.total-c.done-c.progress} 个 · 所有地址确认后才算完成`;
+ $('surveyRoutes').innerHTML=state.territories.map(t=>{
+  const subset=state.stops.filter(s=>s.route===t.code&&s.status==='active'),finished=subset.filter(s=>surveyStatus(s)==='done').length,pct=subset.length?Math.round(finished/subset.length*100):0;
+  return `<button class="survey-route" type="button" data-survey-route="${esc(t.code)}"><div class="survey-route-top"><span><i class="route-dot" style="display:inline-block;vertical-align:middle;margin:0 6px 1px 0;background:${esc(t.color)}"></i><b>${esc(t.code)}</b></span><small>${finished} / ${subset.length} · ${pct}%</small></div><div class="survey-route-meter"><i style="width:${pct}%;background:${esc(t.color)}"></i></div></button>`
+ }).join('')||'<div class="empty">尚未配置路线</div>';
+ const people={};for(const s of state.stops.filter(x=>x.status==='active'))for(const l of (s.locations||[]))if(l.status==='active'&&l.surveyStatus==='done')people[l.surveyedBy||'未署名']=(people[l.surveyedBy||'未署名']||0)+1;
+ const sorted=Object.entries(people).sort((a,b)=>b[1]-a[1]);
+ $('surveyPeople').innerHTML=sorted.length?sorted.map(([p,n])=>`<div class="survey-person"><span>${esc(p)}</span><b>${n} <small>处地址</small></b></div>`).join(''):'<div class="empty">尚无已完成的调查。运营人员到现场逐个确认地址后，系统自动统计。</div>';
+ const todo=state.stops.filter(s=>s.status==='active'&&surveyStatus(s)!=='done').sort((a,b)=>a.route.localeCompare(b.route)||String(a.stopCode).localeCompare(String(b.stopCode),undefined,{numeric:true}));
+ $('surveyTodoCount').textContent=`${todo.length} 个 Stop 待完成`;
+ $('surveyTodo').innerHTML=todo.slice(0,120).map(s=>`<button type="button" data-pick-go="${esc(s.id)}"><b>${esc(s.route)}-${esc(s.stopCode)} · ${esc(s.name)}</b><small>${esc(s.locations?.length||0)} 个地址 · ${surveyLabels[surveyStatus(s)]} · ${esc(getDSP(s))}</small></button>`).join('')||'<div class="empty">全部调查已完成。</div>';
+}
+function persist(){if(window.GOFO_ACCESS_ROLE==='viewer')return false;if(window.GOFO_CLOUD_ENABLED)return window.GOFO_CLOUD.queueSave(deep(state));try{localStorage.setItem(STORE,JSON.stringify(state));return true}catch(e){alert('保存空间不足。请先导出完整备份，适当减少高分辨率照片数量。');return false}}
+function snap(s){if(!s)return null;const t=deep(s);(t.locations||[]).forEach(l=>l.photos=(l.photos||[]).map(p=>({id:p.id,label:p.label,type:p.type,bytes:Math.round((p.src||'').length*.75)})));return t}
+function record(action,target,before,after,reason=''){state.activity.unshift({id:uid('A'),ts:now(),action,target,reason,actor:currentActor(),before:snap(before),after:snap(after)});if(state.activity.length>500)state.activity.length=500;}
+function uid(pre){return pre+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
+function plainHours(s){let l=s.locations[0];return l?l.hours||{}:{}}
+function dash(v){return v===''||v==null?'—':v}
+function normalizedVolume(s){return (Array.isArray(s.volumeRecords)?s.volumeRecords:[]).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isSafeInteger(Number(r.qty))&&Number(r.qty)>=0)}
+function latestVolume(s){return normalizedVolume(s).slice().sort((a,b)=>b.date.localeCompare(a.date))[0]||null}
+function volText(x){return Number.isSafeInteger(x)&&x>=0?x.toLocaleString('en-US'):'—'}
+function todayLocal(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function parseQty(val){if(val==null||String(val).trim()==='')return null;const t=String(val).trim();if(!/^\d+$/.test(t))return NaN;let n=Number(t);return Number.isSafeInteger(n)&&n<=999999999?n:NaN}
+let volumeFocusId=null;
+let gpsDraft=null,gpsTargetId=null;
+const GPS_MODES={visit:'记录现场位置',update:'修正地址坐标',add:'新增关联地址'};
+function gpsStops(q=''){const txt=q.toLowerCase().trim();return state.stops.filter(s=>s.status!=='archived'&&(!txt||[s.route+'-'+s.stopCode,s.name,s.id,getDSP(s),...s.locations.map(l=>l.address)].join(' ').toLowerCase().includes(txt))).sort((a,b)=>a.route.localeCompare(b.route)||String(a.stopCode).localeCompare(String(b.stopCode),undefined,{numeric:true}));}
+function gpsRefreshStops(preserve=true){const prev=preserve?$('gpsStop').value:gpsTargetId;let entries=gpsStops($('gpsFind').value);$('gpsStop').innerHTML='<option value="">选择 Stop…</option>'+entries.slice(0,450).map(s=>`<option value="${esc(s.id)}">${esc(s.route+'-'+s.stopCode+' · '+s.name)}</option>`).join('');if(entries.some(s=>s.id===prev))$('gpsStop').value=prev;gpsRefreshLocation();}
+function gpsRefreshLocation(){const s=state.stops.find(s=>s.id===$('gpsStop').value);const prev=$('gpsExistingLocation').value;$('gpsExistingLocation').innerHTML=(s?.locations||[]).map((l,i)=>`<option value="${esc(l.id)}">地址 ${i+1} · ${esc(l.address||'待确认')}</option>`).join('');if((s?.locations||[]).some(l=>l.id===prev))$('gpsExistingLocation').value=prev;gpsRefreshMode();}
+function gpsRefreshMode(){const mode=$('gpsMode').value;$('gpsUpdateFields').hidden=mode!=='update';$('gpsAddFields').hidden=mode!=='add';gpsValidate();}
+function gpsValidate(){const s=state.stops.find(s=>s.id===$('gpsStop').value);const mode=$('gpsMode').value;const ok=!!gpsDraft&&!!s&&(mode!=='update'||!!s.locations.find(l=>l.id===$('gpsExistingLocation').value))&&(mode!=='add'||!!$('gpsNewAddress').value.trim());$('saveGPS').disabled=!ok;$('gpsFooterStatus').textContent=!gpsDraft?'尚未获取GPS坐标':!s?'请选择一个Stop':mode==='add'&&!$('gpsNewAddress').value.trim()?'请填写新地点地址':`精度 ±${Math.round(gpsDraft.accuracy)} 米 · 点击保存`;
+}
+function openGPS(id){gpsTargetId=id||selectedId||null;gpsDraft=null;$('gpsCoordinate').textContent='—';$('gpsAccuracy').textContent='GPS尚未定位';$('gpsStatus').textContent='尚未定位';$('gpsCapture').textContent='◎ 获取我当前的位置';$('gpsCapture').disabled=false;$('gpsMode').value='visit';$('gpsFind').value='';$('gpsNote').value='';$('gpsNewAddress').value='';$('gpsNewSuite').value='';$('gpsNewZip').value='';gpsRefreshStops(false);$('gpsDialog').showModal();gpsValidate();}
+function captureGPS(){if(!navigator.geolocation){$('gpsStatus').textContent='定位不可用';$('gpsAccuracy').textContent='请在手机Chrome/Safari中用HTTPS网站打开，并允许位置权限。';return}if(!window.isSecureContext){$('gpsStatus').textContent='需要安全网页';$('gpsAccuracy').textContent='请将网站部署到HTTPS（如GitHub Pages），再用手机打开定位。';return}
+ $('gpsCapture').disabled=true;$('gpsCapture').textContent='正在定位…';$('gpsStatus').textContent='正在获取';navigator.geolocation.getCurrentPosition(pos=>{gpsDraft={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:Math.max(0,Number(pos.coords.accuracy)||0),ts:new Date(pos.timestamp||Date.now()).toISOString()};$('gpsCoordinate').textContent=gpsDraft.lat.toFixed(6)+', '+gpsDraft.lng.toFixed(6);$('gpsAccuracy').textContent=`精度 ±${Math.round(gpsDraft.accuracy)} 米 · ${new Date(gpsDraft.ts).toLocaleString('zh-CN')}`+(gpsDraft.accuracy>100?' · ⚠️ 建议靠近门口后重新定位':'');$('gpsStatus').textContent=gpsDraft.accuracy>100?'精度偏低':'已获取GPS';$('gpsCapture').disabled=false;$('gpsCapture').textContent='↻ 重新获取位置';gpsValidate();renderMap();if(leafletReady&&mapInst)mapInst.setView([gpsDraft.lat,gpsDraft.lng],Math.max(16,mapInst.getZoom()));},error=>{const msg=error.code===1?'没有获得位置权限。请在浏览器设置允许定位。':error.code===2?'手机暂时无法确定GPS位置，请走到室外后重试。':'定位超时，请检查手机GPS并重试。';$('gpsStatus').textContent='定位失败';$('gpsAccuracy').textContent=msg;$('gpsCapture').disabled=false;$('gpsCapture').textContent='↻ 重试定位';gpsValidate();},{enableHighAccuracy:true,timeout:20000,maximumAge:0});}
+function recordGPS(e){e.preventDefault();gpsValidate();if($('saveGPS').disabled)return;const s=state.stops.find(x=>x.id===$('gpsStop').value),mode=$('gpsMode').value;const gps=deep(gpsDraft);const dist=(a,b,c,d)=>{const rad=Math.PI/180,R=6371000,p=(c-a)*rad,q=(d-b)*rad,u=Math.sin(p/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin(q/2)**2;return 2*R*Math.atan2(Math.sqrt(u),Math.sqrt(1-u));};if(gps.accuracy>100&&!confirm(`本次定位精度 ±${Math.round(gps.accuracy)}米，可能不是准确的门口位置。确定继续保存吗？`))return;
+ let target=null,newLoc=null;let previous=deep(s);if(mode==='visit'){target=s.locations.find(l=>l.id===$('gpsExistingLocation').value)||null;}if(mode==='update'){target=s.locations.find(l=>l.id===$('gpsExistingLocation').value);if(!target)return;const d=Number.isFinite(target.lat)&&Number.isFinite(target.lng)?dist(target.lat,target.lng,gps.lat,gps.lng):null;if(d!==null&&d>120&&!confirm(`新旧坐标相距约 ${Math.round(d)} 米！请确认没有选择错误的仓库/Stop。仍要替换吗？`))return;target.lat=gps.lat;target.lng=gps.lng;target.coordSource='现场GPS';target.gpsAccuracy=gps.accuracy;target.gpsUpdatedAt=gps.ts;}else if(mode==='add'){const address=$('gpsNewAddress').value.trim();if(!address){$('gpsNewAddress').focus();return}if(!ffConfirmNewAddress(address,$('gpsNewSuite').value.trim(),s.route+'-'+s.stopCode))return;newLoc=blankLocation();newLoc.address=address;newLoc.suite=$('gpsNewSuite').value.trim();newLoc.zip=$('gpsNewZip').value.trim();newLoc.lat=gps.lat;newLoc.lng=gps.lng;newLoc.coordSource='现场GPS';newLoc.gpsAccuracy=gps.accuracy;newLoc.gpsUpdatedAt=gps.ts;newLoc.verification='GPS坐标已记录，地址待核实';s.locations.push(newLoc);target=newLoc;}
+ if(target&&target.surveyStatus!=='done')target.surveyStatus='progress'; const check={id:uid('GPS'),lat:gps.lat,lng:gps.lng,accuracy:gps.accuracy,ts:gps.ts,savedAt:now(),mode,locationId:target?.id||null,actor:currentActor(),note:$('gpsNote').value.trim()};if(!Array.isArray(s.geoChecks))s.geoChecks=[];s.geoChecks.push(check);if(s.geoChecks.length>150)s.geoChecks=s.geoChecks.slice(-150);s.updatedAt=now();record('现场GPS打点',`${s.route}-${s.stopCode} · ${s.name}`,previous,s,`${GPS_MODES[mode]}；精度±${Math.round(gps.accuracy)}米${check.note?'；'+check.note:''}`);persist();selectedId=s.id;$('gpsDialog').close();gpsDraft=null;displayMode='location';$('modeLocations').classList.add('on');$('modeStops').classList.remove('on');$('mapRoute').value='';$('mapDsp').value='';$('mapStatus').value='';$('mapSearch').value='';$('mapZip').value='';switchView('map');renderAll();if(leafletReady&&mapInst)mapInst.setView([gps.lat,gps.lng],17);alert('📍 现场打点已保存：'+s.route+'-'+s.stopCode+'\n'+GPS_MODES[mode]+'\n精度 ±'+Math.round(gps.accuracy)+' 米。');}
+function exportGPSCsv(){const rows=[['Station','Stop ID','Route','Stop Code','Freight Forwarder','DSP (Current)','Time GPS','Saved At','Mode','Latitude','Longitude','Accuracy (m)','Related Location ID','Actor','Note']];curRows().forEach(s=>(s.geoChecks||[]).forEach(r=>rows.push([s.station||'',s.id,s.route,s.stopCode,s.name,getDSP(s),r.ts,r.savedAt||'',r.mode,r.lat,r.lng,r.accuracy,r.locationId||'',r.actor||'',r.note||''])));download('GOFO_Onsite_GPS_'+dateStr()+'.csv',asCSV(rows),'text/csv');}
+function gpsLatest(s){return (s?.geoChecks||[]).slice(-1)[0]||null;}
+function drawGPSOverlay(){if(!mapInst||!mapLayer)return;const s=state.stops.find(s=>s.id===selectedId),r=gpsLatest(s);if(r&&Number.isFinite(r.lat)&&Number.isFinite(r.lng)){L.circleMarker([r.lat,r.lng],{radius:8,color:'#9a5a13',weight:3,fillColor:'#fff9e8',fillOpacity:.9}).addTo(mapLayer).bindPopup(`<b>📍 最新现场打点</b><br>${esc(s.route+'-'+s.stopCode)} · ${esc(new Date(r.ts).toLocaleString('zh-CN'))}<br>± ${Math.round(r.accuracy)} 米`);}if(gpsDraft&&Number.isFinite(gpsDraft.lat)&&Number.isFinite(gpsDraft.lng)){L.circle([gpsDraft.lat,gpsDraft.lng],{radius:Math.max(2,gpsDraft.accuracy),color:'#b45309',weight:1,fillOpacity:.08}).addTo(mapLayer);L.circleMarker([gpsDraft.lat,gpsDraft.lng],{radius:7,color:'#b45309',fillColor:'#fff',fillOpacity:1,weight:3}).addTo(mapLayer).bindPopup('当前GPS（尚未保存）');}}
+
+function statCounts(){const active=state.stops.filter(s=>s.status==='active');const locs=active.flatMap(s=>s.locations.filter(l=>l.status==='active'));$('kStops').textContent=active.length.toLocaleString();$('kLoc').textContent=locs.length.toLocaleString();$('kGeo').innerHTML=locs.filter(l=>Number.isFinite(l.lat)&&Number.isFinite(l.lng)).length.toLocaleString()+'<small>/ '+locs.length+'</small>';const known=active.filter(s=>Number.isSafeInteger(s.avgDailyVolume)&&s.avgDailyVolume>=0);$('kVolume').innerHTML=(known.length?known.reduce((sum,s)=>sum+s.avgDailyVolume,0).toLocaleString('en-US'):'—')+`<small> ${known.length} 个Stop</small>`;const bySt=x=>state.stops.filter(s=>s.status===x).length; $('ffActiveCount').textContent=bySt('active');$('ffDisabledCount').textContent=bySt('disabled');$('ffCancelledCount').textContent=bySt('cancelled');$('ffAllCount').textContent=state.stops.length;document.querySelectorAll('[data-ffstat]').forEach(el=>el.classList.toggle('active',$('mapStatus').value===el.dataset.ffstat));}
+function dspSelect(cur='',inherit=false){return (inherit?'<option value="">继承路线 DSP</option>':'<option value="">未分配</option>')+state.dsps.map(n=>`<option value="${esc(n)}" ${cur===n?'selected':''}>${esc(n)}</option>`).join('')}
+function routeSelect(cur='',allText='全部路线'){return (allText?`<option value="">${allText}</option>`:'')+state.territories.map(t=>`<option value="${esc(t.code)}" ${cur===t.code?'selected':''}>${esc(t.code)}</option>`).join('')}
+function setOptions(el,html,preserve=true){const old=el.value;el.innerHTML=html;if(preserve&&[...el.options].some(o=>o.value===old))el.value=old}
+function refreshOptions(){setOptions($('mapRoute'),routeSelect('','所有路线'));setOptions($('manageRoute'),routeSelect('','全部路线'));let dsps=dspSelect();setOptions($('mapDsp'),'<option value="">全部 DSP</option><option value="__unassigned">未分配</option>'+state.dsps.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''));setOptions($('newRouteDsp'),dsps);}
+function mapFilters(){return {q:$('mapSearch').value.toLowerCase().trim(),route:$('mapRoute').value,dsp:$('mapDsp').value,status:$('mapStatus').value,zip:$('mapZip').value.trim(),geo:$('mapSurvey').value}}
+function manageFilters(){return {q:$('manageSearch').value.toLowerCase().trim(),route:$('manageRoute').value,status:$('manageStatus').value,survey:$('manageSurvey').value}}
+function hasGeo(l){return !!l&&Number.isFinite(l.lat)&&Number.isFinite(l.lng)}
+function mapRelevantLocs(s,status){
+ const locs=s.locations||[];
+ if(status==='active')return s.status==='active'?locs.filter(l=>l.status==='active'):[];
+ if(status==='disabled'||status==='cancelled')return locs.filter(l=>s.status===status||l.status===status);
+ return locs;
+}
+function doFilter(s,f){if(s.status==='archived'&&f.status!=='archived')return false;if(f.route&&s.route!==f.route)return false;if(f.status&&s.status!==f.status&&!((f.status==='disabled'||f.status==='cancelled')&&s.locations.some(l=>l.status===f.status)))return false;if(f.geo){const l=mapRelevantLocs(s,f.status||'');if(f.geo==='located'&&!l.some(hasGeo))return false;if(f.geo==='unlocated'&&!l.some(l=>!hasGeo(l)))return false;}if(f.dsp&&(f.dsp==='__unassigned'?getDSP(s)!=='未分配':getDSP(s)!==f.dsp))return false;if(f.zip&&!s.locations.some(l=>(l.zip||'').includes(f.zip)))return false;if(f.q){const exact=f.q.match(/^f0*(\d+)-0*(\d+)$/i);if(exact)return Number(s.route.slice(1))===Number(exact[1])&&Number(s.stopCode)===Number(exact[2]);const words=[s.name,s.route,s.stopCode,s.route+'-'+s.stopCode,s.route.replace(/^F0+/,'F')+'-'+s.stopCode,s.id,getDSP(s),s.notes,...(s.sourceNames||[]),...s.locations.flatMap(l=>[l.address,l.zip,l.suite,l.businessCandidate,...(l.sourceNames||[])])].join(' ').toLowerCase();if(!words.includes(f.q))return false;}return true}
+function filtered(kind='map'){const f=kind==='manage'?manageFilters():mapFilters();return state.stops.filter(s=>doFilter(s,f))}
+function statusBadge(s){return `<span class="badge ${esc(s)}">${esc(STATUS[s]||s)}</span>`}
+function choose(id){selectedId=id;if(window.matchMedia('(max-width:800px)').matches&&$('mapView').classList.contains('mobile-list-mode'))mobileMapDisplay(false);renderResults();renderDetail();renderMap();}
+function renderResults(){
+ let rows=filtered(),f=mapFilters(),relevant=rows.flatMap(s=>mapRelevantLocs(s,f.status));
+ const got=relevant.filter(hasGeo).length,none=relevant.length-got;
+ $('resultSummary').textContent=`${rows.length} 个 Stop · ${got} 个地址有坐标${none?' · '+none+' 个待定位':''}`;
+ $('stopResults').innerHTML=rows.slice(0,450).map(s=>{
+   const subset=mapRelevantLocs(s,f.status),located=subset.some(hasGeo),show=subset[0]||s.locations[0];
+   const rowstatus=f.status==='disabled'||f.status==='cancelled'?f.status:s.status;
+   return `<button class="stop-row ${selectedId===s.id?'chosen':''}" data-pick="${esc(s.id)}"><span class="route-dot" style="background:${esc(routeColor(s.route))}"></span><span class="stop-copy"><span class="stop-row-title">${esc(s.route)} · ${esc(s.stopCode)} ${s.locations.length>1?`<span class="nloc">${s.locations.length} 地址</span>`:''}</span><div class="stop-row-name">${esc(s.name)}</div><div class="stop-row-address">${esc(show?.address||'地址待补充')} · ${esc(getDSP(s))}${!located?'<span class="stop-row-unlocated">⚠️ 待定位</span>':''}${Number.isSafeInteger(s.avgDailyVolume)?' · 日均 '+esc(volText(s.avgDailyVolume))+'件':''}</div></span>${statusBadge(rowstatus)}</button>`
+ }).join('')||'<div class="empty">没有符合筛选条件的货代。</div>';
+ $('legend').innerHTML=state.territories.map(t=>`<span class="legend"><i style="background:${esc(t.color)}"></i>${esc(t.code)}</span>`).join('');
+ const unmapped=rows.filter(s=>!mapRelevantLocs(s,f.status).some(hasGeo)).length;
+ $('mapGeoNotice').textContent=unmapped?`📍 ${got} 处地址已定位 · ${unmapped} 个Stop暂时无地图标记（见左侧清单）`:`📍 ${got} 处地址已有坐标`;
+}
+function compactHours(s){const h=plainHours(s);let mf=h.mon&&h.fri===h.mon?h.mon:(h.mon||'待核实');return `<div style="display:grid;grid-template-columns:65px 1fr;gap:5px 11px;font-size:11px;color:#63758b"><b>周一至五</b><span>${esc(mf)}</span><b>周六</b><span>${esc(h.sat||'待核实')}</span><b>周日</b><span>${esc(h.sun||'待核实')}</span></div>`}
+function getMapUrl(l){const txt=[l.address,l.zip,'Miami FL'].filter(Boolean).join(' ');return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(txt)}
+function renderDetail(){const d=$('detail');const s=state.stops.find(x=>x.id===selectedId);if(!s){d.hidden=true;return}d.hidden=false;
+const showLocs=s.locations.map((l,i)=>`<div class="detail-loc"><div class="loc-title">📍 地址 ${i+1}  <span class="muted-indicator">${esc(l.status==='active'?'正常':l.status==='disabled'?'停用':l.status==='cancelled'?'取消':'待核实')}</span></div><div class="loc-address">${esc(l.address||'地址未填写')} ${l.suite?esc(' · '+l.suite):''}</div><div class="loc-sub">${esc(l.zip||'ZIP待确认')}　${hasGeo(l)?'<span class="loc-coord-ok">📍 已有坐标</span>':'<span class="loc-coord-missing">⚠️ 待补坐标</span>'}　·　${l.receiving==='yes'?'可收件':l.receiving==='no'?'不收件':'收件待确认'}</div>${l.notes?`<div class="loc-sub" style="margin-top:5px">${esc(l.notes)}</div>`:''}<div class="loc-photo">${(l.photos||[]).slice(0,4).map(p=>`<img ${window.GOFO_PHOTO.attrs(p.src)} alt="${esc(p.label||'收货点照片')}">`).join('')||'<span class="help">暂无现场照片</span>'}</div><a href="${esc(getMapUrl(l))}" class="link" target="_blank" rel="noopener noreferrer">↗ ${hasGeo(l)?'Google Maps 导航':'Google Maps 查找地址'}</a>${l.coordSource?.includes('历史')?'<div class="help" style="font-size:10px">坐标由历史同门牌匹配 · 建议地图核对</div>':''}</div>`).join('');
+d.innerHTML=`<button class="detail-close" data-hide-detail="1" aria-label="关闭详情">×</button><div class="meta">${esc(s.id)} · STOP ${esc(s.route)}-${esc(s.stopCode)}</div><h2>${esc(s.name)}</h2>${s.nameIsCandidate?'<span class="muted-indicator" style="margin-left:6px">名称待核实</span>':''}${statusBadge(s.status)}${s.reason?`<div class="help" style="margin-top:8px">原因：${esc(s.reason)}</div>`:''}<div class="detail-tags"><span class="tag" style="border-left:3px solid ${esc(routeColor(s.route))}">${esc(s.route)}</span><span class="tag">🚚 DSP: ${esc(getDSP(s))}</span>${s.sourceDeliveryParty?`<span class="tag">业务方: ${esc(s.sourceDeliveryParty)}</span>`:''}<span class="tag">${s.locations.length} 个地址</span></div><div class="vol-quick"><div style="display:flex;justify-content:space-between;gap:7px;align-items:center"><span class="volume-tiny">📦 参考日均货量</span><span class="volume-tiny">${latestVolume(s)?`最新登记 · ${esc(latestVolume(s).date)}`:'暂无日期记录'}</span></div>${Number.isFinite(s.volumeLast30Days)?`<div class="volume-tiny" style="margin-top:6px">9/27–10/26 总下单量：${Number(s.volumeLast30Days).toLocaleString('en-US')} 件（历史参考）</div>`:''}<div style="display:flex;justify-content:space-between;align-items:baseline;margin:5px 0 3px;gap:10px"><strong>${volText(s.avgDailyVolume)} <small class="volume-tiny">件 / 天</small></strong><strong>${latestVolume(s)?esc(volText(Number(latestVolume(s).qty)))+' <small class="volume-tiny">件</small>':'—'}</strong></div><button class="btn btn-small" data-volume="${esc(s.id)}" style="margin-top:6px">＋ 录入每日货量</button></div><div style="font-size:12px;font-weight:750;margin:11px 0 9px">营业时间（首个地址）</div>${compactHours(s)}${gpsLatest(s)?`<div class="gps-last"><b>📍 最近现场打点</b> · ${esc(new Date(gpsLatest(s).ts).toLocaleString('zh-CN'))}<br>定位精度 ±${Math.round(gpsLatest(s).accuracy)} 米 · ${esc(GPS_MODES[gpsLatest(s).mode]||'现场记录')}${gpsLatest(s).note?`<br>${esc(gpsLatest(s).note)}`:''}</div>`:''}<div class="detail-locations">${showLocs}</div><div class="detail-buttons"><button class="btn btn-small btn-gps" data-gps-s="${esc(s.id)}">📍 到此打点</button><button class="btn btn-small" data-mobile-photo="${esc(s.id)}">📷 拍照</button><button class="btn btn-primary btn-small" data-edit="${esc(s.id)}">✏️ 编辑信息</button><button class="btn btn-small" data-view-history="${esc(s.id)}">🕘 变更记录</button></div>`}
+function pointData(rows){
+ let pts=[]; const filterState=mapFilters().status, filterGeo=mapFilters().geo;
+ for(const s of rows){
+  const all=mapRelevantLocs(s,filterState);
+  let locs=displayMode==='location'?all:all.filter(hasGeo).slice(0,1);
+  if(filterGeo==='unlocated')locs=[];
+  else if(filterGeo==='located')locs=locs.filter(hasGeo);
+  for(const l of locs){if(!hasGeo(l))continue;
+   const locState=['disabled','cancelled'].includes(l.status)?l.status:s.status;
+   pts.push({id:s.id,lat:l.lat,lng:l.lng,route:s.route,code:s.stopCode,color:routeColor(s.route),status:locState,extra:all.length>1,locationId:l.id});
+  }
+ }
+ return pts;
+}
+function renderMap(){const rows=filtered(),pts=pointData(rows);if(leafletReady&&mapInst){mapLayer.clearLayers();pts.forEach(p=>{const sel=p.id===selectedId;const h=`<div class="marker-wrap ${sel?'selected':''}" style="background:${p.color}">${esc(p.route.slice(1))}${p.extra?'<sup style="font-size:8px">+</sup>':''}<i class="marker-status ${esc(p.status)}"></i></div>`;const icon=L.divIcon({html:h,className:'',iconSize:[28,28],iconAnchor:[14,14]});L.marker([p.lat,p.lng],{icon}).addTo(mapLayer).on('click',()=>choose(p.id))});drawGPSOverlay();return;}renderFallback(pts)}
+function coordsBound(){const p=state.stops.flatMap(s=>s.locations).filter(l=>Number.isFinite(l.lat)&&Number.isFinite(l.lng));if(!p.length)return {minLat:25.76,maxLat:25.9,minLng:-80.43,maxLng:-80.29};return {minLat:Math.min(...p.map(x=>x.lat))-.008,maxLat:Math.max(...p.map(x=>x.lat))+.008,minLng:Math.min(...p.map(x=>x.lng))-.009,maxLng:Math.max(...p.map(x=>x.lng))+.009}}
+function renderFallback(points){const w=900,h=640,pad=45,b=coordsBound(),z=mapFallbackZoom,lat0=(b.maxLat+b.minLat)/2,lon0=(b.maxLng+b.minLng)/2,rLat=(b.maxLat-b.minLat)/z/2,rLon=(b.maxLng-b.minLng)/z/2;let minLat=lat0-rLat+mapFallbackPan.y,maxLat=lat0+rLat+mapFallbackPan.y,minLng=lon0-rLon+mapFallbackPan.x,maxLng=lon0+rLon+mapFallbackPan.x;
+const x=v=>pad+(v-minLng)/(maxLng-minLng)*(w-2*pad),y=v=>h-pad-(v-minLat)/(maxLat-minLat)*(h-2*pad);
+let svg=`<svg viewBox="0 0 ${w} ${h}" aria-label="GPS点位分布示意图"><rect width="${w}" height="${h}" fill="#edf2f7"/>`;
+for(let i=0;i<=10;i++){let tx=pad+i*(w-2*pad)/10,ty=pad+i*(h-2*pad)/10;svg+=`<path d="M${tx} ${pad} V${h-pad} M${pad} ${ty} H${w-pad}" stroke="#d9e2ec" stroke-width="1"/><text x="${tx}" y="${h-16}" text-anchor="middle" fill="#9aaabd" font-size="10">${(minLng+(maxLng-minLng)*i/10).toFixed(3)}</text>`;if(i%2===0)svg+=`<text x="6" y="${ty+4}" fill="#9aaabd" font-size="10">${(maxLat-(maxLat-minLat)*i/10).toFixed(3)}</text>`;}
+svg+=`<text x="450" y="${h-36}" text-anchor="middle" fill="#a4b1c2" font-size="13">LONGITUDE  ·  MIAMI / DORAL  ·  GPS DISTRIBUTION</text>`;
+points.forEach(p=>{const cx=x(p.lng),cy=y(p.lat);if(cx<12||cx>w-12||cy<10||cy>h-10)return;const sel=p.id===selectedId;svg+=`<circle tabindex="0" data-svg-id="${esc(p.id)}" cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${sel?9:6.4}" fill="${esc(p.color)}" stroke="${sel?'#14243b':'#ffffff'}" stroke-width="${sel?3:1.5}" opacity="${sel?1:.87}"><title>${esc(p.route+' / Stop '+p.code)}</title></circle>`});const sl=state.stops.find(s=>s.id===selectedId),last=gpsLatest(sl);for(const rec of [last,gpsDraft]){if(!rec||!Number.isFinite(rec.lat)||!Number.isFinite(rec.lng))continue;const px=x(rec.lng),py=y(rec.lat);if(px<10||px>w-10||py<10||py>h-10)continue;svg+=`<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="11" fill="none" stroke="#af7418" stroke-width="3"><title>${rec===gpsDraft?'当前GPS待保存':'最新现场GPS打点'}</title></circle>`;}svg+='</svg>';
+$('fallbackMap').innerHTML=svg;}
+function fitAll(){if(leafletReady){const pts=pointData(filtered());if(pts.length){mapInst.fitBounds(pts.map(p=>[p.lat,p.lng]),{padding:[45,45],maxZoom:14})}else mapInst.setView([25.823,-80.34],12)}else{mapFallbackZoom=1;mapFallbackPan={x:0,y:0};renderMap()}}
+function initLeaflet(){if(typeof L==='undefined')return;try{mapInst=L.map('leafletMap',{zoomControl:false}).setView([25.825,-80.335],12);L.control.zoom({position:'bottomright'}).addTo(mapInst);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(mapInst);mapLayer=L.layerGroup().addTo(mapInst);$('leafletMap').style.display='block';$('fallbackMap').style.display='none';$('offlineNote').style.display='none';$('fallZoom').style.display='none';leafletReady=true;renderMap();setTimeout(()=>{mapInst.invalidateSize();fitAll()},180)}catch(err){console.warn('Leaflet unavailable',err)}}
+function loadLeaflet(){let link=document.createElement('link');link.rel='stylesheet';link.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(link);let js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';js.async=true;js.onload=initLeaflet;js.onerror=()=>{};document.head.append(js)}
+function renderManage(){const rows=filtered('manage');$('manageCount').textContent=`· ${rows.length} 个 Stop`;selectedBulk.forEach(id=>{if(!state.stops.find(s=>s.id===id))selectedBulk.delete(id)});$('manageRows').innerHTML=rows.map(s=>`<tr><td><input type="checkbox" data-bulk="${esc(s.id)}" ${selectedBulk.has(s.id)?'checked':''} aria-label="选择 ${esc(s.route)}-${esc(s.stopCode)}"></td><td><b>${esc(s.route)}-${esc(s.stopCode)}</b><div class="cell-muted">${esc(s.id)}</div></td><td><div class="cell-name">${esc(s.name)}</div><div class="cell-muted">${esc(s.locations[0]?.address||'地址未录入')}${s.locations.length>1?`　 ·  ${s.locations.length} 个地址`:''}</div></td><td><span class="route-pill"><i class="route-dot" style="background:${esc(routeColor(s.route))};margin:0"></i>${esc(s.route)}</span></td><td>${esc(getDSP(s))}</td><td class="volume-cell">${esc(volText(s.avgDailyVolume))}</td><td>${latestVolume(s)?esc(latestVolume(s).date)+'<div class="cell-muted">'+esc(volText(Number(latestVolume(s).qty)))+' 件</div>':'<span class="muted">—</span>'}</td><td>${statusBadge(s.status)}<div style="margin-top:5px"></div></td><td><div class="table-actions"><button class="btn btn-small" data-volume="${esc(s.id)}">货量</button><button class="btn btn-small" data-mobile-photo="${esc(s.id)}">拍照</button><button class="btn btn-small" data-edit="${esc(s.id)}">编辑</button><button class="btn btn-small" data-pick-go="${esc(s.id)}">地图</button></div></td></tr>`).join('')||'<tr><td colspan="9" class="table-empty">没有匹配的数据</td></tr>';$('checkAll').checked=rows.length>0&&rows.every(s=>selectedBulk.has(s.id))}
+function renderRoutes(){$('routeRows').innerHTML=state.territories.map(t=>`<tr data-route-row="${esc(t.id)}"><td><input type="color" data-f="color" value="${esc(t.color)}" aria-label="${esc(t.code)}颜色"></td><td><input type="text" data-f="code" value="${esc(t.code)}" maxlength="10"></td><td><input type="text" data-f="station" value="${esc(t.station)}" maxlength="20"></td><td><select data-f="dsp">${dspSelect(t.dsp)}</select></td><td><b>${state.stops.filter(s=>s.route===t.code&&s.status==='active').length}</b></td><td><div class="table-actions"><button class="btn btn-small" data-save-route="${esc(t.id)}">保存</button><button class="btn btn-small ${t.active?'btn-danger':''}" data-toggle-route="${esc(t.id)}">${t.active?'停用':'启用'}</button></div></td></tr>`).join('');$('dspChips').innerHTML=state.dsps.map(d=>`<span class="dsp-chip">${esc(d)}<button data-delete-dsp="${esc(d)}" title="删除DSP（已分配时禁止）" aria-label="删除 ${esc(d)}">×</button></span>`).join('')}
+function renderHistory(){$('actorBtn').textContent='操作人：'+currentActor();let search=$('auditSearch').value.toLowerCase().trim();let activities=state.activity.filter(a=>!search||[a.target,a.reason,a.action,JSON.stringify(a.after||'')].join(' ').toLowerCase().includes(search));$('auditRows').innerHTML=activities.map(a=>`<tr><td>${new Date(a.ts).toLocaleString('zh-CN',{hour12:false})}</td><td>${esc(a.actor||'本地预览')}</td><td><b>${esc(a.action)}</b></td><td>${esc(a.target)}</td><td>${esc(a.reason||'—')}</td><td><button class="btn btn-small" data-audit="${esc(a.id)}">变更详情</button></td></tr>`).join('')||'<tr><td colspan="6" class="table-empty">暂无修改记录。保存、禁用、切线等操作会自动记录在这里。</td></tr>'}
+function renderAll(){$('demoAlert').hidden=!state.previewOnly;refreshOptions();statCounts();renderSurvey();renderResults();renderDetail();renderMap();renderManage();renderRoutes();renderHistory();}
+function switchView(v){if(window.GOFO_ACCESS_ROLE==='viewer'&&v!=='map')return;currentView=v;for(const section of document.querySelectorAll('.view'))section.hidden=(section.id!==(v+'View'));for(const tab of document.querySelectorAll('.tab,[id=mobileBottomNav] [data-view]')){const chosen=tab.dataset.view===v;tab.classList.toggle('active',chosen);if(tab.closest('#mobileBottomNav'))tab.setAttribute('aria-current',chosen?'page':'false')}mobileQuickClose();const titles={map:['货代地图','F01–F15按路线配色 · 可切换启用、禁用、取消 · 点击查看地址及坐标'],manage:['货代管理','编辑 Stop、关联多个地址、批量修改与导出'],routes:['区域 & DSP','路线可增加、重新分配、停用，历史修改均可查看'],survey:['调查进度','各路线完成率 · 查看待调查Stop · 统计每位运营采集情况'],history:['修改记录','查看何时、由谁进行了修改及修改前后的内容']};$('pageTitle').innerHTML=esc(titles[v][0])+' <span style="font-weight:400;color:#9aa5b3;font-size:16px">/ MIA01</span>';$('pageHint').textContent=titles[v][1];if(v==='map'&&leafletReady)setTimeout(()=>mapInst.invalidateSize(),60);if(v==='manage')renderManage();if(v==='routes')renderRoutes();if(v==='history')renderHistory();if(v==='survey')renderSurvey()}
+function photoRouteLabel(r){return String(r||'F').replace(/^F0+(\d+)$/i,(_,n)=>'F'+n)}
+function ensurePhotoSerial(s){
+ if(!s)return;
+ let high=Number.isSafeInteger(s.photoNextSeq)&&s.photoNextSeq>0?s.photoNextSeq-1:0;
+ const pending=[];
+ for(const l of s.locations||[])for(const ph of l.photos||[]){if(Number.isSafeInteger(ph.seq)&&ph.seq>0)high=Math.max(high,ph.seq);else pending.push(ph)}
+ for(const ph of pending)ph.seq=++high;
+ s.photoNextSeq=Math.max(Number(s.photoNextSeq)||1,high+1);
+}
+function nextPhotoSerial(s){ensurePhotoSerial(s);return s.photoNextSeq++}
+function photoAutoName(s,p){return `${photoRouteLabel(s.route)}-${safeFile(s.stopCode)}-${p.seq}.jpg`}
+function lineForm(l,i){const hours=l.hours||{};ensurePhotoSerial(editWorking);const photos=(l.photos||[]).map((p,j)=>`<span class="photo-item"><img ${window.GOFO_PHOTO.attrs(p.src)} alt="${esc(p.label||'地点照片')}"><button data-del-photo="${i}:${j}" type="button" title="移除照片">×</button><small title="${esc(photoAutoName(editWorking,p))}">${esc(photoAutoName(editWorking,p))}</small></span>`).join('');return `<div class="loc-form" data-loc-index="${i}"><div class="loc-form-head"><b>📍 Location ${i+1}</b><button type="button" class="btn btn-small btn-danger" data-del-location="${i}" ${editWorking.locations.length===1?'disabled':''}>移除地址</button></div><div class="form-grid"><div class="field wide"><label>完整地址 *</label><input data-l="address" value="${esc(l.address)}" placeholder="8401 NW 70th St, Miami, FL" required></div><div class="field"><label>Suite / Unit</label><input data-l="suite" value="${esc(l.suite||'')}" placeholder="Suite A"></div><div class="field"><label>ZIP</label><input data-l="zip" value="${esc(l.zip||'')}" placeholder="33166"></div><div class="field"><label>Latitude</label><input data-l="lat" type="number" step="any" value="${l.lat==null?'':esc(l.lat)}" placeholder="25.83511"></div><div class="field"><label>Longitude</label><input data-l="lng" type="number" step="any" value="${l.lng==null?'':esc(l.lng)}" placeholder="-80.33299"></div><div class="field"><label>地址状态</label><select data-l="status"><option value="active" ${l.status==='active'?'selected':''}>正常</option><option value="disabled" ${l.status==='disabled'?'selected':''}>停用</option><option value="cancelled" ${l.status==='cancelled'?'selected':''}>取消</option></select></div><div class="field"><label>是否接收GOFO包裹</label><select data-l="receiving"><option value="unknown" ${l.receiving==='unknown'?'selected':''}>待确认</option><option value="yes" ${l.receiving==='yes'?'selected':''}>是</option><option value="no" ${l.receiving==='no'?'selected':''}>否</option></select></div><div class="field"><label>周一至周五（简写）</label><input data-l="weekday" value="${esc(hours.mon||'')}" placeholder="09:00–18:00"></div><div class="field"><label>周六</label><input data-l="sat" value="${esc(hours.sat||'')}" placeholder="09:00–14:00 或 关门"></div><div class="field"><label>周日</label><input data-l="sun" value="${esc(hours.sun||'')}" placeholder="关门 / 待确认"></div><div class="field"><label>最晚收件时间</label><input data-l="cutoff" value="${esc(l.cutoff||'')}" placeholder="16:30 / 待确认"></div><div class="field wide"><label>此地址收件说明</label><input data-l="notes" value="${esc(l.notes||'')}" placeholder="例如：只从Warehouse A后门收件"></div></div><div class="hr"></div><div class="mini"><b>现场照片</b> <span class="muted">· 支持多张 / 自动编号，团队模式保存到共享数据库</span></div><div class="photo-list">${photos||'<span class="help">暂无照片</span>'}</div><div class="uploadline"><input type="file" data-upload-photos="${i}" multiple accept="image/*" aria-label="上传Location照片"><div class="mobile-camera-in-editor"><label for="editorCamera${i}" class="btn">📷 手机拍照</label><input id="editorCamera${i}" type="file" data-upload-photos="${i}" accept="image/*" capture="environment" aria-label="拍摄Location照片"></div></div></div>`}
+function syncLocFields(){if(!editWorking)return;document.querySelectorAll('#locationForms .loc-form').forEach(card=>{let idx=Number(card.dataset.locIndex),l=editWorking.locations[idx];if(!l)return;for(const field of card.querySelectorAll('[data-l]')){const k=field.dataset.l;let value=field.value;if(k==='lat'||k==='lng'){value=value.trim()===''?null:Number(value);if(value!==null&&!Number.isFinite(value))value=null;}if(k==='weekday'){['mon','tue','wed','thu','fri'].forEach(day=>l.hours[day]=value)}else if(k==='sat'||k==='sun'){l.hours[k]=value}else{l[k]=value}}})}
+function renderLocForms(){ $('locationForms').innerHTML=editWorking.locations.map(lineForm).join('') }
+function openEdit(id){if(window.GOFO_ACCESS_ROLE==='viewer')return;const existing=state.stops.find(s=>s.id===id);editWorking=existing?deep(existing):{id:uid('S'),station:'MIA01',route:state.territories[0]?.code||'F01',stopCode:'',name:'',nameIsCandidate:false,dspOverride:'',status:'pending',reason:'',notes:'',locations:[blankLocation()],createdAt:now(),updatedAt:now()};pendingUploads=0;$('editTitle').textContent=existing?'编辑 Stop · '+existing.route+'-'+existing.stopCode:'新增货代 / Stop';$('editName').value=editWorking.name;$('editStop').value=editWorking.stopCode;setOptions($('editRoute'),routeSelect(editWorking.route,''),false);$('editRoute').value=editWorking.route;setOptions($('editDsp'),dspSelect(editWorking.dspOverride,true),false);$('editDsp').value=editWorking.dspOverride;$('editStatus').value=editWorking.status;$('editReason').value=editWorking.reason||'';$('editNotes').value=editWorking.notes||'';$('editAvgDaily').value=Number.isSafeInteger(editWorking.avgDailyVolume)?editWorking.avgDailyVolume:'';$('archiveStop').style.display=existing?'':'none';renderLocForms();$('editDialog').showModal()}
+function blankLocation(){return {id:uid('L'),address:'',zip:'',suite:'',lat:null,lng:null,businessCandidate:'',status:'active',receiving:'unknown',notes:'',verification:'待确认',hours:{mon:'',tue:'',wed:'',thu:'',fri:'',sat:'',sun:''},cutoff:'',source:'',photos:[]}}
+
+/* V1.7: address-specific disabled watchlist. Same stop ID does not imply same current address. */
+function ffBuildingKey(v){
+ let s=String(v||'').toUpperCase();
+ const reps=[['NORTHWEST','NW'],['NORTHEAST','NE'],['SOUTHWEST','SW'],['SOUTHEAST','SE'],['AVENUE','AVE'],['STREET','ST'],['COURT','CT'],['TERRACE','TER'],['DRIVE','DR'],['BOULEVARD','BLVD'],['ROAD','RD'],['LANE','LN'],['PLACE','PL']];
+ for(const [a,b] of reps)s=s.replace(new RegExp('\\b'+a+'\\b','g'),b);
+ s=s.replace(/(\d+)(?:ST|ND|RD|TH)\b/g,'$1');
+ let m=s.match(/\b(\d{2,6})\s+(NW|NE|SW|SE|N|S|E|W)\s*(\d{1,3})\s*(ST|AVE|CT|TER|DR|BLVD|RD|LN|PL)\b/);
+ return m?m.slice(1).join(' '):'';
+}
+function ffSuiteKey(v){return String(v||'').toUpperCase().replace(/\b(?:SUITE|STE|UNIT|APT)\b/g,'').replace(/[^0-9A-Z]/g,'').replace(/^0+/,'')}
+function ffDisabledHits(address,suite){
+ const key=ffBuildingKey(address),sk=ffSuiteKey(suite);if(!key)return [];
+ return (state.disabledRegistry||[]).filter(x=>x.buildingKey===key).map(x=>({...x,sameSuite:!sk||!ffSuiteKey(x.suite)||sk===ffSuiteKey(x.suite)}));
+}
+function ffConfirmNewAddress(address,suite,stopLabel){
+ const hits=ffDisabledHits(address,suite);if(!hits.length)return true;
+ const top=hits.slice(0,5),sample=top.map(x=>'• '+x.sourceName+' · '+x.address+'\n  禁用依据: '+(x.reason||'未填写')).join('\n');
+ const different=top.every(x=>!x.sameSuite);
+ const message='⚠️ 此地址的门牌与禁用/取消地址库匹配！'+(different?'\n检测到Suite不同，可能不是同一个收货口。':'\n部分记录的Suite相同或未填写，需要核实。')+'\n\n当前Stop: '+stopLabel+'\n拟保存: '+address+(suite?' · '+suite:'')+'\n\n'+sample+'\n\n如仍需保存，点击确定并填写原因；取消则不保存。';
+ if(!confirm(message))return false;
+ const why=prompt('请填写确认新增/恢复此地址的原因（必填）：','现场核实已可接收包裹');
+ if(!why||!why.trim())return false;
+ record('禁用地址匹配核实',stopLabel,null,{address,suite},'禁用库匹配: '+why.trim());
+ return true;
+}
+function ffReviewEditChanges(s){
+ const old=state.stops.find(x=>x.id===s.id), oldby=old?new Map(old.locations.map(l=>[l.id,l])):new Map();
+ for(const l of s.locations){const prior=oldby.get(l.id);if(prior&&prior.address===l.address&&String(prior.suite||'')===String(l.suite||''))continue;
+ if(!ffConfirmNewAddress(l.address,l.suite||'',s.route+'-'+s.stopCode))return false;
+ }return true;
+}
+function ffAppendDisabledStop(s,actor){
+ if(!Array.isArray(state.disabledRegistry))state.disabledRegistry=[];
+ for(const l of s.locations){const key=ffBuildingKey(l.address);if(!key)continue;
+  if(state.disabledRegistry.some(x=>x.source==='运营现场禁用'&&x.sourceCode===s.id+'|'+l.id))continue;
+  state.disabledRegistry.push({sourceCode:s.id+'|'+l.id,sourceName:s.route+'-'+s.stopCode,stopRoot:s.route+'-'+s.stopCode,address:l.address,zip:l.zip||'',suite:l.suite||'',buildingKey:key,reason:s.reason||'运营手动禁用',status:s.status,source:'运营现场禁用',createdBy:actor,createdAt:now()});
+ }
+}
+function ffShowDisabledRegistry(q=''){
+ const list=(state.disabledRegistry||[]).filter(x=>[x.sourceName,x.address,x.reason,x.stopRoot,x.status].join(' ').toLowerCase().includes(q.toLowerCase()));
+ $('ffDisabledSummary').textContent='禁用或取消地址（按地址记录）'+list.length+' 条；同一 Stop 可能包含不同状态的地址。';
+ $('ffDisabledList').innerHTML=list.map(x=>`<div class="ff-reg-row"><b>${esc(x.stopRoot||x.sourceName)}</b> · ${statusBadge(x.status)} · ${esc(x.address)}<br><small>${esc(x.reason||'未填写原因')}</small></div>`).join('')||'<p class="muted">没有符合条件的禁用地址。</p>';
+}
+
+
+function ffTrackInactiveLocations(before,stop){
+ if(!Array.isArray(state.disabledRegistry))state.disabledRegistry=[];
+ const oldMap=new Map((before?.locations||[]).map(l=>[l.id,l]));
+ for(const loc of (stop.locations||[])){
+  if(!['disabled','cancelled'].includes(loc.status))continue;
+  const prev=oldMap.get(loc.id);
+  if(prev&&prev.status===loc.status&&prev.address===loc.address&&String(prev.suite||'')===String(loc.suite||''))continue;
+  const pk=ffBuildingKey(loc.address);if(!pk)continue;
+  state.disabledRegistry.push({sourceCode:stop.id+'|'+loc.id+'|'+Date.now(),sourceName:stop.route+'-'+stop.stopCode,stopRoot:stop.route+'-'+stop.stopCode,address:loc.address,zip:loc.zip||'',suite:loc.suite||'',buildingKey:pk,reason:loc.notes||stop.reason||'运营停用该地址',status:loc.status,source:'运营修改地址状态',createdBy:currentActor(),createdAt:now()});
+ }
+}
+
+function saveEdit(e){e.preventDefault();if(pendingUploads){alert('照片正在处理，请在上传完成后保存。');return}syncLocFields();editWorking.name=$('editName').value.trim();editWorking.stopCode=$('editStop').value.trim();editWorking.route=$('editRoute').value;editWorking.dspOverride=$('editDsp').value;editWorking.status=$('editStatus').value;editWorking.reason=$('editReason').value.trim();editWorking.notes=$('editNotes').value.trim();const av=parseQty($('editAvgDaily').value);if(Number.isNaN(av)){alert('参考日均货量必须是0到999,999,999之间的非负整数');$('editAvgDaily').focus();return}editWorking.avgDailyVolume=av;if(!editWorking.name||!editWorking.stopCode){alert('请填写货代名称和Stop编号。');return}if(['disabled','cancelled'].includes(editWorking.status)&&!editWorking.reason){alert('禁用 Stop 时必须填写原因。');$('editReason').focus();return}if(!editWorking.locations.length||editWorking.locations.some(l=>!l.address.trim())){alert('至少填写一个完整地址。');return}for(let l of editWorking.locations){if(l.lat!=null&&(l.lat < -90||l.lat>90)||l.lng!=null&&(l.lng < -180||l.lng>180)){alert('经纬度超出有效范围。');return}}
+if(!ffReviewEditChanges(editWorking))return;
+let idx=state.stops.findIndex(s=>s.id===editWorking.id),prev=idx>=0?deep(state.stops[idx]):null;editWorking.updatedAt=now();editWorking.nameIsCandidate=false;
+if(idx>=0)state.stops[idx]=editWorking;else state.stops.unshift(editWorking);ffTrackInactiveLocations(prev,editWorking);if(['disabled','cancelled'].includes(editWorking.status)&&prev?.status!==editWorking.status)ffAppendDisabledStop(editWorking,currentActor());
+record(prev?'编辑货代':'新增货代',`${editWorking.route}-${editWorking.stopCode} · ${editWorking.name}`,prev,editWorking,editWorking.reason);persist();$('editDialog').close();selectedId=editWorking.id;renderAll();}
+function removeArchive(){if(!editWorking)return;if(!confirm('确认归档此 Stop？不会永久删除数据，之后可以在「已归档」筛选中找到它。'))return;const id=editWorking.id,s=state.stops.find(x=>x.id===id);if(!s)return;s.status='archived';s.reason=s.reason||'手动归档';s.updatedAt=now();record('归档货代',`${s.route}-${s.stopCode}`,editWorking,s,s.reason);persist();$('editDialog').close();selectedId=null;renderAll()}
+function compressPhoto(file){return new Promise((resolve,reject)=>{if(!file.type.startsWith('image/')){reject(new Error('仅接受图片'));return}const reader=new FileReader();reader.onerror=()=>reject(new Error('读取失败'));reader.onload=()=>{let img=new Image();img.onload=async()=>{try{const ratio=Math.min(1,1500/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*ratio));c.height=Math.max(1,Math.round(img.height*ratio));c.getContext('2d').drawImage(img,0,0,c.width,c.height);let src;if(window.GOFO_CLOUD_ENABLED){const blob=await new Promise((yes,no)=>c.toBlob(b=>b?yes(b):no(Error('照片压缩失败')),'image/jpeg',.78));src=await window.GOFO_PHOTO.upload(blob)}else src=c.toDataURL('image/jpeg',.76);resolve({id:uid('P'),src,label:file.name,type:'现场照片',addedAt:now()})}catch(e){reject(e)}};img.onerror=()=>reject(new Error('图片格式不支持'));img.src=reader.result};reader.readAsDataURL(file)})}
+function download(filename,bytes,mime){const blob=bytes instanceof Blob?bytes:new Blob([bytes],{type:mime||'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function csvEsc(s){let v=String(s??'');if(/^[=+@]/.test(v)||/^-[^0-9.]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+function asCSV(rows){return '\ufeff'+rows.map(a=>a.map(csvEsc).join(',')).join('\r\n')}
+function curRows(){return currentView==='manage'?filtered('manage'):filtered('map')}
+function exportVolumeCsv(){const rows=[['Station','Stop ID','Route','Stop Code','Freight Forwarder','DSP','Reference Average Daily Volume','Date','Actual Parcels','Note','Edited At','Edited By']];for(let s of curRows()){const vols=normalizedVolume(s);if(!vols.length)rows.push([s.station||'MIA01',s.id,s.route,s.stopCode,s.name,getDSP(s),s.avgDailyVolume??'','','','','','']);else vols.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(r=>rows.push([s.station||'MIA01',s.id,s.route,s.stopCode,s.name,getDSP(s),s.avgDailyVolume??'',r.date,r.qty,r.note||'',r.editedAt||'',r.editedBy||'']))}download('GOFO_Stop_Volumes_'+dateStr()+'.csv',asCSV(rows),'text/csv;charset=utf-8')}
+function exportCsv(){const rows=[['Station','Stop ID','Route','Stop Code','Business Name','DSP','Management Status','Reason','Location ID','Address','Suite','ZIP','Latitude','Longitude','Location Status','Receiving Allowed','Mon-Fri','Saturday','Sunday','Receiving Cutoff','Photos','Location Notes','Verification','Reference Avg Daily (Stop)','30 Day Source Orders','Last Parcel Date','Last Parcel Qty']];curRows().forEach(s=>s.locations.forEach(l=>rows.push([s.station||'MIA01',s.id,s.route,s.stopCode,s.name,getDSP(s),STATUS[s.status],s.reason||'',l.id,l.address,l.suite,l.zip,l.lat??'',l.lng??'',l.status,l.receiving,l.hours?.mon||'',l.hours?.sat||'',l.hours?.sun||'',l.cutoff||'',l.photos?.length||0,l.notes||'',l.verification||'',s.avgDailyVolume??'',s.volumeLast30Days??'',latestVolume(s)?.date||'',latestVolume(s)?.qty??''])));download('GOFO_Freight_Locations_'+dateStr()+'.csv',asCSV(rows),'text/csv;charset=utf-8')}
+function exportStopCsv(){const rows=[['Stop ID','Route','Stop Code','Business Name','DSP','Status','Reason','Location Count','Primary Address','Notes','Reference Avg Daily','30 Day Source Orders','Last Parcel Date','Last Parcel Qty']];curRows().forEach(s=>rows.push([s.id,s.route,s.stopCode,s.name,getDSP(s),STATUS[s.status],s.reason,s.locations.length,s.locations[0]?.address||'',s.notes||'',s.avgDailyVolume??'',s.volumeLast30Days??'',latestVolume(s)?.date||'',latestVolume(s)?.qty??'']));download('GOFO_Stop_Summary_'+dateStr()+'.csv',asCSV(rows),'text/csv;charset=utf-8')}
+function volumeStops(){const route=$('volumeRoute').value,q=$('volumeSearch').value.trim().toLowerCase();return state.stops.filter(s=>s.status!=='archived'&&(!route||s.route===route)&&(!volumeFocusId||s.id===volumeFocusId)&&(!q||[s.route+'-'+s.stopCode,s.name,s.id,getDSP(s)].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.route.localeCompare(b.route)||String(a.stopCode).localeCompare(String(b.stopCode),undefined,{numeric:true}))}
+function volumeDateOK(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;const d=new Date(date+'T12:00:00');return !Number.isNaN(d.valueOf())&&[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')===date}
+function openVolume(id=null){volumeFocusId=id;setOptions($('volumeRoute'),routeSelect('','全部路线'),false);const stop=id?state.stops.find(s=>s.id===id):null;$('volumeRoute').value=stop?.route||$('manageRoute').value||'';$('volumeSearch').value='';$('volumeDate').value=todayLocal();$('volumeShowAll').hidden=!volumeFocusId;renderVolumeRows();$('volumeDialog').showModal()}
+function renderVolumeRows(){const day=$('volumeDate').value,rows=volumeStops(),valid=volumeDateOK(day),entries=rows.map(s=>({s,r:(s.volumeRecords||[]).find(v=>v.date===day)})),known=entries.filter(x=>x.r);$('volumeHint').textContent=`当前显示 ${rows.length} 个 Stop · ${valid?day:'请选择有效日期'} · 已录 ${known.length} 个 · 货量 ${known.reduce((sum,x)=>sum+Number(x.r.qty||0),0).toLocaleString('en-US')} 件（仅已录部分）`;$('volumeRows').innerHTML=entries.map(({s,r})=>`<tr data-volume-row="${esc(s.id)}"><td><b>${esc(s.route)}-${esc(s.stopCode)}</b></td><td>${esc(s.name)}</td><td>${esc(getDSP(s))}</td><td>${esc(volText(s.avgDailyVolume))}</td><td><input class="volume-input" type="number" min="0" step="1" max="999999999" data-volume-qty aria-label="${esc(s.route+'-'+s.stopCode)} 件数" value="${r?esc(r.qty):''}" placeholder="未录"></td><td><input class="vol-note" maxlength="160" data-volume-note value="${esc(r?.note||'')}" placeholder="可选备注"></td><td>${r?`<button class="btn btn-small btn-danger" type="button" data-volume-delete="${esc(s.id)}">删除</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="table-empty">无符合条件的 Stop。</td></tr>'}
+function saveVolume(){if(window.GOFO_ACCESS_ROLE==='viewer')return;const day=$('volumeDate').value;if(!volumeDateOK(day)){alert('请选择有效日期');return}let changes=[];for(let tr of $('volumeRows').querySelectorAll('[data-volume-row]')){let s=state.stops.find(x=>x.id===tr.dataset.volumeRow),val=tr.querySelector('[data-volume-qty]').value,qty=parseQty(val),note=tr.querySelector('[data-volume-note]').value.trim(),old=(s.volumeRecords||[]).find(r=>r.date===day);if(Number.isNaN(qty)){alert(`Stop ${s.route}-${s.stopCode}：请输入0到999,999,999之间的整数`);return}if(qty===null){if(old)continue;else if(note){alert(`Stop ${s.route}-${s.stopCode}：请先填写件数再输入备注`);return}else continue}if(!old||Number(old.qty)!==qty||(old.note||'')!==note)changes.push({s,qty,note})}if(!changes.length){alert('没有需要保存的货量变化');return}for(const x of changes){const s=x.s,prev=deep(s),arr=(s.volumeRecords||(s.volumeRecords=[])),old=arr.find(r=>r.date===day),entry={date:day,qty:x.qty,note:x.note,editedAt:now(),editedBy:currentActor()};if(old)Object.assign(old,entry);else arr.push(entry);s.updatedAt=now();record('记录货量',`${s.route}-${s.stopCode} · ${day}`,prev,s,x.note||`${x.qty} 件`)}persist();renderAll();renderVolumeRows();alert(`已保存 ${changes.length} 条货量记录，可在「修改记录」查看`)}
+function deleteVolume(id){const day=$('volumeDate').value,s=state.stops.find(x=>x.id===id);if(!s)return;let r=(s.volumeRecords||[]).find(x=>x.date===day);if(!r)return;if(!confirm(`删除 ${s.route}-${s.stopCode} 在 ${day} 登记的 ${r.qty} 件货量？（会保留删除操作日志）`))return;let prev=deep(s);s.volumeRecords=s.volumeRecords.filter(x=>x.date!==day);s.updatedAt=now();record('删除货量',`${s.route}-${s.stopCode} · ${day}`,prev,s,`原记录 ${r.qty} 件`);persist();renderAll();renderVolumeRows()}
+function dateStr(){return new Date().toISOString().slice(0,10)}
+function backup(){download('GOFO_Freight_Backup_'+dateStr()+'.json',JSON.stringify({...state,backupDate:now()},null,2),'application/json')}
+function parseCSV(src){let rows=[],row=[],cell='',quote=false;src=src.replace(/^\ufeff/,'');for(let i=0;i<src.length;i++){let c=src[i];if(quote){if(c==='"'&&src[i+1]==='"'){cell+='"';i++}else if(c==='"')quote=false;else cell+=c}else if(c==='"')quote=true;else if(c===','){row.push(cell);cell=''}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell=''}else cell+=c;}if(cell.length||row.length){row.push(cell);rows.push(row)}return rows}
+async function importData(file){let txt=await file.text();if(file.name.toLowerCase().endsWith('.json')){let incoming;try{incoming=JSON.parse(txt)}catch{alert('JSON文件格式不正确');return}if(!incoming.stops||!incoming.territories){alert('这不是有效的GOFO备份文件。');return}if(!confirm(`将用备份中的 ${incoming.stops.length} 个 Stop 替换当前共享数据？团队成员也会受影响，请先导出完整备份。`))return;state=incoming;persist();selectedId=null;selectedBulk.clear();renderAll();alert(window.GOFO_CLOUD_ENABLED?'正在将备份同步到团队数据库，请确认顶部显示「已同步」。':'备份已恢复到当前数据');return}
+let data=parseCSV(txt);if(data.length<2){alert('CSV中没有数据');return}let head=data.shift().map(s=>s.trim().toLowerCase().replace(/[_ -]/g,''));let find=(names)=>{for(const n of names){let idx=head.indexOf(n.toLowerCase().replace(/[_ -]/g,''));if(idx!==-1)return idx}return -1};let idxs={route:find(['route','routecode']),stop:find(['stop','stopcode']),address:find(['address','street']),zip:find(['zip','postalcode']),lat:find(['latitude','lat']),lng:find(['longitude','lng','lon']),name:find(['businessname','name','freightforwardername'])};if(idxs.route<0||idxs.address<0){alert('CSV至少需要包含Route和Address列。可以直接使用系统导出的CSV。');return}let candidates=data.map(row=>({route:(row[idxs.route]||'').trim().toUpperCase(),stopCode:idxs.stop<0?'':(row[idxs.stop]||'').trim(),address:(row[idxs.address]||'').trim(),zip:idxs.zip<0?'':(row[idxs.zip]||'').trim(),lat:idxs.lat<0?null:coord(row[idxs.lat],-90,90),lng:idxs.lng<0?null:coord(row[idxs.lng],-180,180),name:idxs.name<0?'待确认货代':((row[idxs.name]||'').trim()||'待确认货代')})).filter(a=>a.route&&a.address);let adds=0,locAdds=0,skipped=0;const planned=candidates.filter(a=>state.territories.some(t=>t.code===a.route));if(!planned.length){alert('导入数据中的Route都不存在。请先在「区域 & DSP」里增加对应路线。');return}
+if(!confirm(`准备导入 ${planned.length} 行。已存在的Stop会合并不同地址，同地址重复的记录会跳过；不会覆盖已编辑的信息。继续吗？`))return;
+for(const c of planned){const existing=state.stops.find(s=>s.route===c.route&&s.stopCode===c.stopCode);if(existing?.locations.some(l=>l.address.toLowerCase()===c.address.toLowerCase()))continue;if(!ffConfirmNewAddress(c.address,'',c.route+'-'+c.stopCode))return;}
+let previous=state.stops.length;
+for(const c of planned){let s=c.stopCode?state.stops.find(s=>s.route===c.route&&s.stopCode===c.stopCode):null;if(!s){s={id:uid('S'),station:'MIA01',route:c.route,stopCode:c.stopCode||'NEW-'+String(Date.now()).slice(-4)+'-'+adds,name:c.name,nameIsCandidate:true,dspOverride:'',status:'pending',reason:'',notes:'',locations:[],createdAt:now(),updatedAt:now()};state.stops.push(s);adds++}if(s.locations.some(l=>l.address.toLowerCase()===c.address.toLowerCase())){skipped++;continue}let l=blankLocation();Object.assign(l,{address:c.address,zip:c.zip,lat:c.lat,lng:c.lng});s.locations.push(l);locAdds++}
+record('批量导入',`CSV · ${file.name}`,{stops:previous},{stops:state.stops.length},`新增Stop ${adds}、新增地址 ${locAdds}、跳过重复 ${skipped}`);persist();renderAll();alert(`导入完成：新增 ${adds} 个Stop，增加 ${locAdds} 个地址，跳过 ${skipped} 个重复地址。`)}
+function coord(s,min,max){if(s===undefined||s===null||String(s).trim()==='')return null;let x=Number(s);return Number.isFinite(x)&&x>=min&&x<=max?x:null}
+// Native ZIP builder (store method, UTF-8 file names) for independent photo export.
+const crcTable=(()=>{const t=[];for(let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[i]=c>>>0;}return t})();
+function crc32(data){let c=0xffffffff;for(let b of data)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function zipFiles(files){let local=[],central=[],offset=0;const u16=x=>[x&255,(x>>>8)&255],u32=x=>[x&255,(x>>>8)&255,(x>>>16)&255,(x>>>24)&255];for(let f of files){let name=new TextEncoder().encode(f.name),bytes=f.data instanceof Uint8Array?f.data:new TextEncoder().encode(f.data),crc=crc32(bytes),flags=0x0800;const l=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(flags),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(bytes.length),...u32(bytes.length),...u16(name.length),...u16(0),...name]);local.push(l,bytes);const cent=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(flags),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(bytes.length),...u32(bytes.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...name]);central.push(cent);offset+=l.length+bytes.length;}const cSize=central.reduce((s,p)=>s+p.length,0),end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cSize),...u32(offset),...u16(0)]);let all=new Uint8Array(offset+cSize+end.length),pos=0;for(let arr of [...local,...central,end]){all.set(arr,pos);pos+=arr.length}return all}
+function safeFile(n){return String(n||'unknown').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,80)}
+async function exportPhotos(){
+ if(window.GOFO_ACCESS_ROLE==='viewer'){alert('只读模式暂不开放批量照片导出');return;}
+ const files=[],index=[['Stop ID','Route','Stop','Business','Location ID','Address','File Name','Photo Type','Upload Date']];let count=0,failed=0;
+ for(const s of curRows()){ensurePhotoSerial(s);
+  for(let k=0;k<s.locations.length;k++){const l=s.locations[k];
+   for(let p=0;p<(l.photos||[]).length;p++){const ph=l.photos[p];if(!ph.src)continue;
+    try{let bytes;
+     if(ph.src.startsWith('gofo-storage:'))bytes=new Uint8Array(await (await window.GOFO_PHOTO.getBlob(ph.src)).arrayBuffer());
+     else if(ph.src.startsWith('data:image/'))bytes=Uint8Array.from(atob(ph.src.split(',')[1]),c=>c.charCodeAt(0));
+     else continue;
+     const fname=`${safeFile(s.route+'-'+s.stopCode+'_'+s.id)}/Location_${k+1}_${safeFile(l.id)}/${photoAutoName(s,ph)}`;
+     files.push({name:fname,data:bytes});index.push([s.id,s.route,s.stopCode,s.name,l.id,l.address,fname,ph.type||'',ph.addedAt||'']);count++;
+    }catch(e){failed++;console.warn('Photo download failed',e)}
+   }
+  }
+ }
+ files.unshift({name:'Photo_Index.csv',data:new TextEncoder().encode(asCSV(index))});
+ files.push({name:'README.txt',data:new TextEncoder().encode(`GOFO Freight Map photo export\nPhoto count: ${count}\nFailed: ${failed}\nGenerated: ${now()}\nUser uploaded images only.`)});
+ download('GOFO_Freight_Photos_'+dateStr()+'.zip',zipFiles(files),'application/zip');
+ alert(`照片ZIP已导出：${count}张${failed?'，失败'+failed+'张（请检查网络后重试）':''}。`);
+}
+function exportAudit(){const rows=[['Time','Actor','Action','Target','Reason','Before JSON','After JSON'],...state.activity.map(a=>[a.ts,a.actor||'本地预览',a.action,a.target,a.reason||'',JSON.stringify(a.before),JSON.stringify(a.after)])];download('GOFO_Audit_Log_'+dateStr()+'.csv',asCSV(rows),'text/csv')}
+function showAudit(id){const a=state.activity.find(r=>r.id===id);if(!a)return;$('auditDetail').innerHTML=`<div class="field"><b>${esc(a.action)} · ${esc(a.target)}</b><span class="muted mini">${esc(new Date(a.ts).toLocaleString('zh-CN'))} · ${esc(a.reason||'未备注原因')}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px"><div><b class="mini">修改前</b><pre class="audit-json">${esc(JSON.stringify(a.before,null,2))}</pre></div><div><b class="mini">修改后</b><pre class="audit-json">${esc(JSON.stringify(a.after,null,2))}</pre></div></div>`;$('auditDialog').showModal()}
+function applyBulk(){let selected=state.stops.filter(s=>selectedBulk.has(s.id)),action=$('bulkAction').value;if(!action||!selected.length){alert('先勾选Stop并选择批量操作。');return}let chosen='',reason='';if(action==='route'){chosen=prompt('请输入目标Route（例如 F12）：','F12')?.toUpperCase().trim()||'';if(!state.territories.some(t=>t.code===chosen)){alert('目标路线不存在，请先在路线管理中新增。');return}}else if(action==='dsp'){chosen=prompt('请输入目标DSP缩写（留空表示继承路线）：','')?.toUpperCase().trim();if(chosen===undefined)return;if(chosen&&!state.dsps.includes(chosen)){alert('DSP不存在，请先新增。');return}}else if(['disabled','cancelled'].includes(action)){reason=prompt('请输入批量禁用/取消原因（必填）：','');if(!reason?.trim()){alert('禁用必须填写原因');return}}if(!confirm(`确认批量更新 ${selected.length} 个 Stop？每条修改都会保留日志。`))return;for(let s of selected){let prev=deep(s);if(action==='route')s.route=chosen;else if(action==='dsp')s.dspOverride=chosen;else{s.status=action;s.reason=['disabled','cancelled'].includes(action)?reason:(s.status==='active'?'':'');}if(['disabled','cancelled'].includes(action))ffAppendDisabledStop(s,currentActor());s.updatedAt=now();record('批量修改',`${s.route}-${s.stopCode} · ${s.name}`,prev,s,reason||'批量'+action)}selectedBulk.clear();persist();renderAll();alert('批量更新完成')}
+function saveRoute(id){const t=state.territories.find(x=>x.id===id);if(!t)return;const row=[...document.querySelectorAll('[data-route-row]')].find(r=>r.dataset.routeRow===id);if(!row)return;const val=k=>row.querySelector(`[data-f="${k}"]`).value.trim();let code=val('code').toUpperCase(),station=val('station'),dsp=val('dsp'),color=val('color');if(!/^[A-Z][A-Z0-9_-]{0,9}$/.test(code)){alert('Route编号仅允许字母、数字、下划线或连字符');return}if(!station){alert('Station不能为空');return}if(state.territories.some(x=>x.id!==id&&x.code===code)){alert('Route编号不能重复');return}if(t.code!==code&&!confirm(`将Route ${t.code} 改为 ${code}，并同步修改当前所属的 ${state.stops.filter(s=>s.route===t.code).length} 个 Stop？`))return;const prev=deep(t),old=t.code;t.code=code;t.id=code;t.station=station;t.dsp=dsp;t.color=color;if(old!==code)state.stops.filter(s=>s.route===old).forEach(s=>s.route=code);record('更新路线',`${old} → ${code}`,prev,t,'');persist();renderAll()}
+function toggleRoute(id){const t=state.territories.find(x=>x.id===id);if(!t)return;let prev=deep(t);t.active=!t.active;record('路线状态',t.code,prev,t,t.active?'启用':'停用');persist();renderAll()}
+function routeAdd(e){e.preventDefault();const code=$('newRouteCode').value.trim().toUpperCase(),station=$('newRouteStation').value.trim();if(!/^[A-Z][A-Z0-9_-]{0,9}$/.test(code)||!station){alert('路线或Station格式不正确');return}if(state.territories.some(t=>t.code===code)){alert('路线已存在');return}const t={id:code,code,station,color:$('newRouteColor').value,dsp:$('newRouteDsp').value,active:true};state.territories.push(t);record('新增路线',code,null,t,'');persist();$('newRouteCode').value='';renderAll()}
+function dspAdd(){const d=$('newDsp').value.trim().toUpperCase();if(!/^[A-Z0-9_-]{2,12}$/.test(d)){alert('请输入2–12位DSP缩写');return}if(state.dsps.includes(d)){alert('DSP已存在');return}state.dsps.push(d);record('新增DSP',d,null,{dsp:d},'');$('newDsp').value='';persist();renderAll()}
+function dspDel(d){if(state.territories.some(t=>t.dsp===d)||state.stops.some(s=>s.dspOverride===d)){alert('此DSP还有路线或货代分配，请先转移。');return}if(!confirm('确认从DSP名单中移除 '+d+'？'))return;state.dsps=state.dsps.filter(x=>x!==d);record('移除DSP',d,{dsp:d},null,'');persist();renderAll()}
+// V1.4 手机现场操作（与桌面数据逻辑共用、运营全员可编辑）
+let mobilePhotoBusy=false;
+function mobileQuickClose(){const box=document.getElementById('mobileQuickPanel'),overlay=document.getElementById('mobileQuickOverlay'),trigger=document.getElementById('mobileQuickOpen');if(!box)return;box.hidden=true;overlay.hidden=true;trigger.setAttribute('aria-expanded','false')}
+function mobileQuickToggle(){const box=$('mobileQuickPanel'),opening=box.hidden;mobileQuickClose();if(opening){box.hidden=false;$('mobileQuickOverlay').hidden=false;$('mobileQuickOpen').setAttribute('aria-expanded','true')}}
+function mobileMapDisplay(showList){const view=$('mapView');view.classList.toggle('mobile-list-mode',!!showList);$('mobileMapTab').classList.toggle('active',!showList);$('mobileListTab').classList.toggle('active',!!showList);$('mobileMapTab').setAttribute('aria-pressed',String(!showList));$('mobileListTab').setAttribute('aria-pressed',String(!!showList));if(!showList&&leafletReady)setTimeout(()=>mapInst.invalidateSize(),80)}
+function openMobilePhoto(id){
+ const found=id||selectedId||'';
+ $('mobilePhotoFind').value='';mobilePhotoRefreshStops(found);
+ $('mobilePhotoMessage').textContent='';$('mobilePhotoDialog').showModal();
+}
+function mobilePhotoRefreshStops(wanted){
+ const query=$('mobilePhotoFind').value.toLowerCase().trim();const old=wanted||$('mobilePhotoStop').value;
+ const matches=state.stops.filter(s=>s.status!=='archived'&&(!query||[s.route+'-'+s.stopCode,s.name,...s.locations.map(l=>l.address)].join(' ').toLowerCase().includes(query))).sort((a,b)=>a.route.localeCompare(b.route)||String(a.stopCode).localeCompare(String(b.stopCode),undefined,{numeric:true}));
+ $('mobilePhotoStop').innerHTML='<option value="">请选择 Stop…</option>'+matches.slice(0,500).map(s=>`<option value="${esc(s.id)}">${esc(s.route+'-'+s.stopCode+' · '+s.name)}</option>`).join('');
+ if(matches.some(s=>s.id===old))$('mobilePhotoStop').value=old;
+ mobilePhotoRefreshLocations();
+}
+function mobilePhotoRefreshLocations(){
+ const s=state.stops.find(s=>s.id===$('mobilePhotoStop').value),old=$('mobilePhotoLocation').value;
+ $('mobilePhotoLocation').innerHTML=(s?.locations||[]).map((l,i)=>`<option value="${esc(l.id)}">地址 ${i+1} · ${esc(l.address||'待确认')}</option>`).join('');
+ if(s?.locations.some(l=>l.id===old))$('mobilePhotoLocation').value=old;
+ mobilePhotoUpdateHint();
+}
+function mobilePhotoUpdateHint(){
+ const s=state.stops.find(s=>s.id===$('mobilePhotoStop').value);if(!s){$('mobilePhotoNext').textContent='请先选择 Stop';return}
+ ensurePhotoSerial(s);$('mobilePhotoNext').textContent=`下张照片自动命名：${photoRouteLabel(s.route)}-${s.stopCode}-${s.photoNextSeq}.jpg`;
+}
+async function mobilePhotoUpload(ev){
+ const files=[...ev.target.files];ev.target.value='';if(!files.length)return;
+ const s=state.stops.find(s=>s.id===$('mobilePhotoStop').value);const loc=s?.locations.find(l=>l.id===$('mobilePhotoLocation').value);
+ if(!s||!loc){$('mobilePhotoMessage').textContent='请先选择 Stop 和地点。';return}
+ if(mobilePhotoBusy)return;
+ mobilePhotoBusy=true;$('mobileTakePhoto').disabled=$('mobileChoosePhotos').disabled=true;
+ $('mobilePhotoMessage').textContent='正在处理照片，请勿关闭页面…';
+ try{
+  const uploaded=[];
+  for(const f of files)uploaded.push(await compressPhoto(f));
+  const old=deep(s);
+  for(const ph of uploaded){ph.seq=nextPhotoSerial(s);loc.photos=(loc.photos||[]);loc.photos.push(ph)} if(loc.surveyStatus!=='done')loc.surveyStatus='progress';
+  s.updatedAt=now();record('手机上传现场照片',s.route+'-'+s.stopCode+' · '+s.name,old,s,uploaded.map(p=>photoAutoName(s,p)).join(', '));
+  persist();renderAll();mobilePhotoUpdateHint();
+  $('mobilePhotoMessage').textContent=`✅ 已保存 ${uploaded.length} 张：${uploaded.map(p=>photoAutoName(s,p)).join('、')}${window.GOFO_CLOUD_ENABLED?' · 正在同步至团队数据库':''}`;
+ }catch(ex){$('mobilePhotoMessage').textContent='照片处理失败：'+(ex?.message||'未知错误')}
+ finally{mobilePhotoBusy=false;$('mobileTakePhoto').disabled=$('mobileChoosePhotos').disabled=false}
+}
+// Delegated actions
+window.addEventListener('click',e=>{const el=e.target.closest('[data-view],[data-pick],[data-pick-go],[data-edit],[data-hide-detail],[data-save-route],[data-toggle-route],[data-delete-dsp],[data-audit],[data-view-history],[data-del-location],[data-del-photo],[data-volume],[data-volume-delete],[data-gps-s],[data-mobile-photo],[data-survey-set],[data-survey-route]');if(!el)return;
+if(el.dataset.surveySet){const [sid,lid]=el.dataset.surveySet.split('|');setSurveyLocation(sid,lid)}else if(el.dataset.surveyRoute){$('mapRoute').value=el.dataset.surveyRoute;$('mapSurvey').value='';switchView('map');renderResults();renderMap();fitAll()}else if(el.dataset.mobilePhoto){openMobilePhoto(el.dataset.mobilePhoto)}else if(el.dataset.gpsS){openGPS(el.dataset.gpsS)}else if(el.dataset.volume){openVolume(el.dataset.volume)}else if(el.dataset.volumeDelete){deleteVolume(el.dataset.volumeDelete)}else if(el.dataset.view){switchView(el.dataset.view)}else if(el.dataset.pick){choose(el.dataset.pick)}else if(el.dataset.pickGo){switchView('map');choose(el.dataset.pickGo)}else if(el.dataset.edit){openEdit(el.dataset.edit)}else if(el.dataset.hideDetail){selectedId=null;renderDetail();renderResults();renderMap()}else if(el.dataset.saveRoute){saveRoute(el.dataset.saveRoute)}else if(el.dataset.toggleRoute){toggleRoute(el.dataset.toggleRoute)}else if(el.dataset.deleteDsp){dspDel(el.dataset.deleteDsp)}else if(el.dataset.audit){showAudit(el.dataset.audit)}else if(el.dataset.viewHistory){$('auditSearch').value='';switchView('history');$('auditSearch').value=state.stops.find(s=>s.id===el.dataset.viewHistory)?.stopCode||'';renderHistory()}else if(el.dataset.delLocation!==undefined){syncLocFields();let i=Number(el.dataset.delLocation);if(editWorking.locations.length<2){alert('一个Stop至少保留一个地址');return}if(confirm('移除这个地址？修改在点击保存后才生效。')){editWorking.locations.splice(i,1);renderLocForms()}}else if(el.dataset.delPhoto){syncLocFields();let [i,j]=el.dataset.delPhoto.split(':').map(Number);editWorking.locations[i].photos.splice(j,1);renderLocForms()}});
+$('fallbackMap').addEventListener('click',e=>{const id=e.target.closest('[data-svg-id]')?.dataset.svgId;if(id)choose(id)});
+$('fallbackMap').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.svgId){e.preventDefault();choose(e.target.dataset.svgId)}});
+$('zoomIn').onclick=()=>{mapFallbackZoom=Math.min(8,mapFallbackZoom*1.5);renderMap()};$('zoomOut').onclick=()=>{mapFallbackZoom=Math.max(1,mapFallbackZoom/1.5);renderMap()};
+$('gpsTop').onclick=()=>openGPS();$('gpsMap').onclick=()=>openGPS();$('modeStops').onclick=()=>{displayMode='stop';$('modeStops').classList.add('on');$('modeLocations').classList.remove('on');renderMap()};$('modeLocations').onclick=()=>{displayMode='location';$('modeLocations').classList.add('on');$('modeStops').classList.remove('on');renderMap()};$('fitMap').onclick=fitAll;
+for(let id of ['mapSearch','mapZip'])$(id).addEventListener('input',()=>{renderResults();renderMap()});for(let id of ['mapRoute','mapDsp','mapStatus','mapSurvey'])$(id).addEventListener('change',()=>{renderResults();renderMap();if(id==='mapStatus')fitAll()});$('resetFilter').onclick=()=>{$('mapSearch').value=$('mapZip').value=$('mapRoute').value=$('mapDsp').value=$('mapStatus').value=$('mapSurvey').value='';renderResults();renderMap();fitAll()};
+for(let id of ['manageSearch'])$(id).addEventListener('input',renderManage);for(let id of ['manageRoute','manageStatus','manageSurvey'])$(id).addEventListener('change',renderManage);
+$('manageRows').addEventListener('change',e=>{if(e.target.dataset.bulk){if(e.target.checked)selectedBulk.add(e.target.dataset.bulk);else selectedBulk.delete(e.target.dataset.bulk);$('checkAll').checked=false}});$('checkAll').onchange=e=>{for(let s of filtered('manage')){if(e.target.checked)selectedBulk.add(s.id);else selectedBulk.delete(s.id)}renderManage()};$('applyBulk').onclick=applyBulk;
+$('addStopTop').onclick=()=>openEdit(null);$('editForm').addEventListener('submit',saveEdit);$('closeEdit').onclick=$('cancelEdit').onclick=()=>$('editDialog').close();$('archiveStop').onclick=removeArchive;$('addLocation').onclick=()=>{syncLocFields();editWorking.locations.push(blankLocation());renderLocForms()};
+$('locationForms').addEventListener('change',async e=>{let ix=e.target.dataset.uploadPhotos;if(ix===undefined)return;ix=Number(ix);const files=[...e.target.files];if(!files.length)return;pendingUploads++;try{for(let f of files){const ph=await compressPhoto(f);ph.seq=nextPhotoSerial(editWorking);editWorking.locations[ix].photos.push(ph)}syncLocFields();renderLocForms()}catch(ex){alert('照片上传失败：'+ex.message)}finally{pendingUploads--}});
+$('gpsCapture').onclick=captureGPS;$('gpsForm').addEventListener('submit',recordGPS);$('gpsFind').oninput=()=>gpsRefreshStops(false);$('gpsStop').onchange=gpsRefreshLocation;$('gpsMode').onchange=gpsRefreshMode;$('gpsExistingLocation').onchange=gpsValidate;$('gpsNewAddress').oninput=gpsValidate;$('closeGPS').onclick=$('cancelGPS').onclick=()=>{$('gpsDialog').close();gpsDraft=null;renderMap()};$('gpsDialog').addEventListener('close',()=>{gpsDraft=null;renderMap()});$('exportGPS').onclick=exportGPSCsv;
+ $('openVolume').onclick=()=>openVolume();$('exportVolume').onclick=exportVolumeCsv;$('closeVolume').onclick=$('cancelVolume').onclick=()=>$('volumeDialog').close();$('saveVolume').onclick=saveVolume;$('volumeRoute').addEventListener('change',()=>{volumeFocusId=null;$('volumeShowAll').hidden=true;renderVolumeRows()});$('volumeSearch').addEventListener('input',renderVolumeRows);$('volumeDate').addEventListener('change',renderVolumeRows);$('volumeShowAll').onclick=()=>{volumeFocusId=null;$('volumeShowAll').hidden=true;renderVolumeRows()};$('headExport').onclick=backup;$('exportCsvTop').onclick=exportCsv;$('exportStopSummary').onclick=exportStopCsv;$('exportPhotos').onclick=exportPhotos;$('exportAudit').onclick=exportAudit;
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)try{await importData(f)}catch(ex){alert('导入失败：'+ex.message)}e.target.value=''});$('addRouteForm').onsubmit=routeAdd;$('addDsp').onclick=dspAdd;$('actorBtn').onclick=()=>{const name=prompt('请输入操作人姓名（用于团队修改历史，不涉及权限限制）：',currentActor());if(name&&name.trim()){try{localStorage.setItem('gofo-team-actor',name.trim().slice(0,50));}catch(e){}renderHistory()}};$('auditSearch').addEventListener('input',renderHistory);$('closeAudit').onclick=$('closeAuditBottom').onclick=()=>$('auditDialog').close();
+// Mobile nav and field shortcuts
+$('mobileQuickOpen').onclick=()=>{if(window.GOFO_ACCESS_ROLE==='viewer')return;mobileQuickToggle()};
+$('mobileQuickOverlay').onclick=mobileQuickClose;
+$('mobileActionGps').onclick=()=>{mobileQuickClose();openGPS()};
+$('mobileActionPhoto').onclick=()=>{mobileQuickClose();openMobilePhoto()};
+$('mobileActionAdd').onclick=()=>{mobileQuickClose();openEdit(null)};
+$('mobileActionVolume').onclick=()=>{mobileQuickClose();openVolume()};$('mobileActionSurvey').onclick=()=>{mobileQuickClose();switchView('survey')};$('openSurvey').onclick=()=>switchView('survey');$('surveyOnlyOpen').onclick=()=>{$('mapSurvey').value='unlocated';$('mapRoute').value='';switchView('map');renderResults();renderMap();fitAll()};$('surveyToRoutes').onclick=()=>switchView('routes');$('surveyToHistory').onclick=()=>switchView('history');
+$('mobileMapTab').onclick=()=>mobileMapDisplay(false);
+$('mobileListTab').onclick=()=>mobileMapDisplay(true);
+$('mobilePhotoFind').addEventListener('input',()=>mobilePhotoRefreshStops());
+$('mobilePhotoStop').addEventListener('change',mobilePhotoRefreshLocations);
+$('mobilePhotoLocation').addEventListener('change',mobilePhotoUpdateHint);
+$('mobileTakePhoto').onclick=()=>{if(!$('mobilePhotoStop').value){$('mobilePhotoMessage').textContent='请先选择 Stop';return}$('mobileCameraInput').click()};
+$('mobileChoosePhotos').onclick=()=>{if(!$('mobilePhotoStop').value){$('mobilePhotoMessage').textContent='请先选择 Stop';return}$('mobileGalleryInput').click()};
+$('mobileCameraInput').addEventListener('change',mobilePhotoUpload);
+$('mobileGalleryInput').addEventListener('change',mobilePhotoUpload);
+$('mobilePhotoClose').onclick=$('mobilePhotoDone').onclick=()=>{if(!mobilePhotoBusy)$('mobilePhotoDialog').close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')mobileQuickClose()});
+document.querySelectorAll('[data-ffstat]').forEach(el=>el.addEventListener('click',()=>{$('mapStatus').value=el.dataset.ffstat;$('mapSurvey').value='';switchView('map');renderAll();fitAll()}));
+$('ffDisabledOpen').onclick=()=>{ffShowDisabledRegistry();$('ffDisabledDialog').showModal()};$('ffDisabledClose').onclick=()=>$('ffDisabledDialog').close();$('ffDisabledSearch').oninput=()=>ffShowDisabledRegistry($('ffDisabledSearch').value);
+// Initial render
+renderAll();loadLeaflet();
+window.GOFO_CLOUD.boot({
+  initial:INITIAL_DATA,
+  onRole:(role)=>{if(role==='viewer'){switchView('map');document.querySelectorAll('dialog[open]').forEach(d=>d.close());}renderDetail();},
+  onLoad:(remote)=>{state=deep(remote);selectedId=null;selectedBulk.clear();renderAll();},
+  isEditing:()=>Array.from(document.querySelectorAll('dialog[open]')).length>0
+});
+})();
+</script>
+</body>
+</html>
